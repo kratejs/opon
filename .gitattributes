@@ -1,0 +1,4 @@
+# The same bytes on every system: tests compare texts, and Windows would
+# otherwise turn line ends into CRLF.
+* text=auto eol=lf
+*.bin binary

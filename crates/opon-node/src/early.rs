@@ -261,12 +261,11 @@ fn load(rt: &mut Runtime, options: &Options) -> Option<(String, Object)> {
         rt.take_exception();
         return None;
     };
-    let has_telling = code
-        .unit
-        .unit
-        .names
-        .iter()
-        .any(|name| TELLING.binary_search_by(|t| t.as_bytes().cmp(&name)).is_ok());
+    let has_telling = code.unit.unit.names.iter().any(|name| {
+        TELLING
+            .binary_search_by(|t| t.as_bytes().cmp(&name))
+            .is_ok()
+    });
     if has_telling {
         return None;
     }
