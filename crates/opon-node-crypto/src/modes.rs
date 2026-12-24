@@ -1007,6 +1007,7 @@ impl Engine for Buffered {
     }
 }
 
+#[expect(clippy::ptr_arg, reason = "all of the kind have one type")]
 fn gcm_siv(w: &Whole<'_>, data: &mut Vec<u8>) -> Result<Option<Vec<u8>>, Refused> {
     use aead::{AeadInOut, KeyInit};
     fn run<A: AeadInOut + KeyInit>(
@@ -1036,6 +1037,7 @@ fn gcm_siv(w: &Whole<'_>, data: &mut Vec<u8>) -> Result<Option<Vec<u8>>, Refused
 // XTS, ciphertext stealing and key wrapping
 // ---------------------------------------------------------------------------
 
+#[expect(clippy::ptr_arg, reason = "all of the kind have one type")]
 fn xts<C: Wide>(w: &Whole<'_>, data: &mut Vec<u8>) -> Result<Option<Vec<u8>>, Refused> {
     if data.len() < 16 {
         return Err(Refused);

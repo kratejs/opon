@@ -168,6 +168,12 @@ mod system {
         fn VirtualProtect(at: *mut u8, len: usize, access: u32, old: *mut u32) -> i32;
         fn FlushInstructionCache(process: *mut c_void, at: *const u8, len: usize) -> i32;
         fn GetCurrentProcess() -> *mut c_void;
+        fn GetProcessMitigationPolicy(
+            process: *mut c_void,
+            policy: i32,
+            to: *mut u32,
+            len: usize,
+        ) -> i32;
         fn RtlAddFunctionTable(table: *const Function, count: u32, base: u64) -> u8;
         fn RtlDeleteFunctionTable(table: *const Function) -> u8;
     }
@@ -202,6 +208,19 @@ mod system {
         unsafe { VirtualFree(base, 0, RELEASE) };
     }
 
+    /// Whether the process may not make anything executable any more (Arbitrary
+    /// Code Guard), which can begin at any time.
+    fn is_forbidden() -> bool {
+        const DYNAMIC_CODE_POLICY: i32 = 2;
+        const PROHIBIT_DYNAMIC_CODE: u32 = 1;
+        let mut flags = 0;
+        // SAFETY: writes to `flags`, which is as long as it says.
+        let known = unsafe {
+            GetProcessMitigationPolicy(GetCurrentProcess(), DYNAMIC_CODE_POLICY, &mut flags, 4)
+        };
+        known != 0 && flags & PROHIBIT_DYNAMIC_CODE != 0
+    }
+
     /// Copies code to where it runs. Only the thread that runs a runtime runs
     /// its code, and it is here.
     ///
@@ -215,6 +234,11 @@ mod system {
             // code in them runs before they are executable again.
             unsafe { VirtualProtect(first, len, access, &mut old) != 0 }
         };
+        // The guard lets pages with code become writable, but then they are not
+        // executable again, with all the code that is there already.
+        if is_forbidden() {
+            return Err(Failure::Unchanged);
+        }
         // All of the pages change, or none.
         if !protect(READ_WRITE) {
             return Err(Failure::Unchanged);

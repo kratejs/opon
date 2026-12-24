@@ -9,12 +9,36 @@ use std::cell::RefCell;
 
 #[link(name = "kernel32")]
 unsafe extern "system" {
-    fn RtlCaptureStackBackTrace(skip: u32, count: u32, to: *mut usize, hash: *mut u32) -> u16;
+    fn RtlCaptureContext(to: *mut Registers);
+    fn RtlLookupFunctionEntry(pc: usize, base: *mut usize, history: *mut u8) -> *const u8;
+    fn RtlVirtualUnwind(
+        kind: u32,
+        base: usize,
+        pc: usize,
+        function: *const u8,
+        registers: *mut Registers,
+        handler_data: *mut usize,
+        frame: *mut usize,
+        saved: *mut u8,
+    ) -> usize;
     fn SetUnhandledExceptionFilter(filter: extern "system" fn(*mut u8) -> i32) -> usize;
     fn SetProcessMitigationPolicy(policy: i32, flags: *const u32, len: usize) -> i32;
     fn VirtualAlloc(at: *mut u8, len: usize, kind: u32, access: u32) -> *mut u8;
     fn VirtualQuery(at: usize, to: *mut Region, len: usize) -> usize;
 }
+
+/// `CONTEXT`: 1232 bytes, of which only these two registers are looked at.
+#[repr(C, align(16))]
+struct Registers {
+    before: [u64; 19],
+    rsp: usize,
+    between: [u64; 11],
+    rip: usize,
+    after: [u64; 122],
+}
+const _: () = assert!(size_of::<Registers>() == 1232);
+const _: () = assert!(std::mem::offset_of!(Registers, rsp) == 0x98);
+const _: () = assert!(std::mem::offset_of!(Registers, rip) == 0xF8);
 
 /// `MEMORY_BASIC_INFORMATION`
 #[repr(C)]
@@ -39,8 +63,8 @@ fn is_code(address: usize) -> bool {
 
 /// Whether a stack was walked right: up to how this thread was started, which
 /// only a walk past all of the machine code gets to, and through nothing but
-/// code. Where the system knows nothing it takes any word for a return address,
-/// and may get through by luck.
+/// code. Where the system knows nothing, any word is taken for a return address,
+/// and the walk may get through by luck.
 fn is_right(seen: &[usize], here: &[usize]) -> bool {
     seen.len() > here.len() && seen.ends_with(&here[here.len() - 3..]) && !seen.contains(&NO_CODE)
 }
@@ -51,12 +75,53 @@ thread_local!(static SEEN: RefCell<Vec<Vec<usize>>> = const { RefCell::new(Vec::
 /// the code is still there.
 const NO_CODE: usize = 0;
 
+/// Walks the stack as the search for crash handlers and debuggers do.
+/// (`RtlCaptureStackBackTrace` does not: it ends at the first function that was
+/// made known at run time, whatever is known about it.)
+#[inline(never)]
 fn callers() -> Vec<usize> {
-    let mut frames = [0; 60];
-    // SAFETY: there is room for as many as it says.
-    let n = unsafe { RtlCaptureStackBackTrace(0, 60, frames.as_mut_ptr(), std::ptr::null_mut()) };
-    let known = |&address: &usize| if is_code(address) { address } else { NO_CODE };
-    frames[..n as usize].iter().map(known).collect()
+    let mut registers = Registers {
+        before: [0; 19],
+        rsp: 0,
+        between: [0; 11],
+        rip: 0,
+        after: [0; 122],
+    };
+    let mut frames = Vec::new();
+    // SAFETY: the registers are those of this function, which goes on.
+    unsafe { RtlCaptureContext(&mut registers) };
+    while registers.rip != 0 && frames.len() < 60 {
+        let pc = registers.rip;
+        if !is_code(pc) {
+            frames.push(NO_CODE);
+            break;
+        }
+        frames.push(pc);
+        let (mut base, mut data, mut frame) = (0, 0, 0);
+        // SAFETY: only frames above this one are read, all of which stay. A
+        // function that the system knows nothing about has just an address to
+        // return to on the stack.
+        unsafe {
+            let function = RtlLookupFunctionEntry(pc, &mut base, std::ptr::null_mut());
+            if function.is_null() {
+                registers.rip = *std::ptr::with_exposed_provenance(registers.rsp);
+                registers.rsp += 8;
+            } else {
+                let saved = std::ptr::null_mut();
+                RtlVirtualUnwind(
+                    0,
+                    base,
+                    pc,
+                    function,
+                    &mut registers,
+                    &mut data,
+                    &mut frame,
+                    saved,
+                );
+            }
+        }
+    }
+    frames
 }
 
 fn look(_: &mut Runtime, _: &Args) -> Result {

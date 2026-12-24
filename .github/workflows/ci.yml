@@ -13,9 +13,10 @@ name: CI
 # of Linux. Public repositories pay nothing, so once this one is public, macOS
 # and Windows ARM64 run on every push as well, by themselves.
 #
-# The `opon` command and `opon-std` are for Unix, so on Windows the engine, the
-# JIT and the embedding crate `opon` are tested. The crates `opon-node` and
-# `opon-node-crypto` are compiled, but not tested yet.
+# The `opon` command is for Linux so far, as `opon-node` is, and `opon-std` for
+# Unix. So macOS and Windows test the engine, the JIT and the embedding crate
+# `opon`, and macOS `opon-std` too. The crates `opon-node` and `opon-node-crypto`
+# are compiled on Linux, but not tested yet.
 
 on:
   push:
@@ -98,7 +99,12 @@ jobs:
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo fmt --all --check
-      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      # What is allowed is a matter of taste, not of mistakes.
+      - run: >-
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          -A clippy::type_complexity -A clippy::result_large_err
+          -A clippy::wrong_self_convention -A clippy::enum_variant_names
+          -A clippy::chunks_exact_to_as_chunks
       # Also when no machine with these systems runs the tests.
       - name: Compile for macOS
         if: ${{ !cancelled() }}
@@ -145,14 +151,18 @@ jobs:
       - name: Select crates
         shell: bash
         run: |
-          if [ "$RUNNER_OS" = Windows ]; then
-            what="-p opon-jit -p opon-vm -p opon-bytecode -p opon-syntax -p opon-regexp -p opon-num -p opon-temporal -p opon-intl -p opon --features opon/full-async"
-          else
-            what="--workspace --exclude opon-node --exclude opon-node-crypto --features opon/full-async,opon/std"
+          engine="-p opon-jit -p opon-vm -p opon-bytecode -p opon-syntax -p opon-regexp -p opon-num -p opon-temporal -p opon-intl -p opon"
+          case $RUNNER_OS in
+            Windows) what="$engine --features opon/full-async" ;;
+            macOS) what="$engine -p opon-std --features opon/full-async,opon/std" ;;
+            Linux) what="--workspace --exclude opon-node --exclude opon-node-crypto --features opon/full-async,opon/std" ;;
+          esac
+          if [ "$RUNNER_OS" != Windows ]; then
             echo "TEST262_DIR=$GITHUB_WORKSPACE/test262" >> "$GITHUB_ENV"
           fi
           echo "TESTS=--locked --profile dev-opt $what --lib --tests" >> "$GITHUB_ENV"
       - name: Build
+        id: build
         shell: bash
         run: cargo test $TESTS --no-run
       - name: Test
@@ -160,7 +170,7 @@ jobs:
         run: cargo test $TESTS --no-fail-fast
 
       - name: A sample of test262
-        if: ${{ !cancelled() && runner.os != 'Windows' }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os == 'Linux' }}
         run: |
           sample() { target/dev-opt/opon-test262 --engine target/dev-opt/opon --all --shard 1/40 --timeout 60 --list-failures; }
           OPON_JIT=0 sample

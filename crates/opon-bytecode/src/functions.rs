@@ -68,6 +68,10 @@ pub struct Functions {
     first: Chunk,
     /// What was compiled since. Chunks are never dropped or changed, so that
     /// references into them stay good while others are added.
+    #[expect(
+        clippy::vec_box,
+        reason = "chunks stay where they are when `more` grows"
+    )]
     more: UnsafeCell<Vec<Box<Chunk>>>,
     count: Cell<u32>,
     /// None for bytes that need no checks.
