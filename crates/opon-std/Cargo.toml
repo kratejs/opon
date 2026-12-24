@@ -1,0 +1,15 @@
+[package]
+name = "opon-std"
+description = "QuickJS-compatible std and os modules, event loop and module loader."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+opon-vm.workspace = true
+opon-bytecode.workspace = true
+opon-num.workspace = true
+opon-regexp.workspace = true
+opon-syntax.workspace = true
+libc = "0.2"

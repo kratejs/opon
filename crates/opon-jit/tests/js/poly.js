@@ -1,0 +1,21 @@
+function t(name, f) { let r; try { r = f(); } catch (e) { r = "threw " + e; } print(name + ": " + r); }
+class A { constructor(k) { this.k = k; } f(x) { return this.k + x; } g() { return "A"; } get p() { return this.k * 2; } static s() { return 1; } } class B extends A { constructor(k) { super(k + 1); this.b = 1; } f(x) { return super.f(x) * 2; } } class C extends B { constructor(a, b) { super(a); this.c = b; } g() { return "C" + super.g(); } } class D extends A {} class E extends C { constructor() { super(1, 2); return this; } f() { return this.c; } }
+const O = [new A(1), new B(2), new C(3, 4), new D(5), new E()];
+t("calls", () => { let s = 0; for (let i = 0; i < 400; i++) s += O[i % (i < 200 ? 2 : 5)].f(i); return s; });
+t("strs", () => { let s = ""; for (let i = 0; i < 100; i++) s += O[i % 5].g(); return s; });
+t("getters", () => { let s = 0; for (let i = 0; i < 400; i++) s += O[i % 5].p; return s; });
+t("fields", () => { let s = 0; for (let i = 0; i < 400; i++) { const o = O[i % 5]; o.k = o.k + 1; s += o.k + (o.b || 0) + (o.c === undefined ? 100 : o.c); } return s; });
+t("news", () => { let s = 0; for (let i = 0; i < 400; i++) { const o = new C(i, 2); s += o.k + o.b + o.c + new B(i).k + new E().k + new D(i).k; } return s; });
+t("instanceof", () => { let c = 0; for (let i = 0; i < 400; i++) { const o = new C(i, 1); if (o instanceof A) c++; if (o instanceof D) c += 1000; if (Object.getPrototypeOf(o) === C.prototype) c++; } return c; });
+t("patch", () => { class P { m() { return 1; } } const o = [new P(), { m() { return 2; } }]; let s = 0; for (let i = 0; i < 600; i++) { s += o[i & 1].m(); if (i === 300) P.prototype.m = () => 10; if (i === 450) o[0].m = () => 100; } return s; });
+t("setproto", () => { class P { constructor() { this.v = this.tag(); } tag() { return 1; } } class Q extends P { tag() { return 2; } } class R { constructor() { this.v = 7; } } let s = 0; for (let i = 0; i < 400; i++) { s += new Q().v; if (i === 250) Object.setPrototypeOf(Q, R); } return s; });
+t("throwsuper", () => { class P { constructor(x) { if (x === 300) throw new Error("p"); this.x = x; } } class Q extends P { constructor(x) { super(x); this.y = 1; } } let s = 0; for (let i = 0; i < 400; i++) try { s += new Q(i).x; } catch (e) { s += 1e6; } return s; });
+t("nosuper", () => { class P {} class Q extends P { constructor(x) { if (x < 350) super(); this.a = 1; } } let s = 0; for (let i = 0; i < 400; i++) try { s += new Q(i).a; } catch (e) { s += e instanceof ReferenceError ? 1000 : 1e9; } return s; });
+t("supertwice", () => { let n = 0; class P { constructor() { n++; } } class Q extends P { constructor(x) { super(); if (x > 350) super(); } } let s = 0; for (let i = 0; i < 400; i++) try { new Q(i); s++; } catch (e) { s += 1000; } return s + "," + n; });
+t("retobj", () => { class P { constructor(x) { if (x & 1) return { z: 5 }; this.z = 1; } } class Q extends P { constructor(x) { super(x); this.w = this.z; } } let s = 0; for (let i = 0; i < 400; i++) s += new Q(i).w; return s; });
+t("newtarget", () => { class P { constructor() { this.n = new.target.name; } } class Q extends P {} class R extends P { constructor() { super(); } } let s = ""; for (let i = 0; i < 60; i++) s += new P().n + new Q().n + new R().n; return s.length + s.slice(-6); });
+t("fieldsinit", () => { class P { a = 1; #b = 2; get b() { return this.#b; } } class Q extends P { c = this.a + 1; } let s = 0; for (let i = 0; i < 300; i++) { const q = new Q(); s += q.a + q.b + q.c; } return s; });
+t("addpoly", () => { let s = 0; for (let i = 0; i < 400; i++) { const o = i & 1 ? { a: 1 } : { b: 2, a: 1 }; o.n = i; o.a = 3; s += o.n + o.a; } return s; });
+t("prims", () => { const v = ["ab", 5, true, [1, 2, 3], { length: 9 }, "xyz"]; let s = 0; for (let i = 0; i < 600; i++) { const x = v[i % (i < 300 ? 1 : 6)]; s += x.length === undefined ? 1 : x.length; } return s; });
+t("protochain", () => { const p = { v: 1 }, q = Object.create(p), r = Object.create(q); const o = [p, q, r]; let s = 0; for (let i = 0; i < 600; i++) { s += o[i % 3].v; if (i === 300) q.v = 5; if (i === 450) delete q.v; } return s; });
+t("mixins", () => { const M = B => class extends B { f(x) { return super.f(x) + 1; } }; const X = M(M(A)); const x = new X(1); let s = 0; for (let i = 0; i < 300; i++) s += x.f(i); return s; });

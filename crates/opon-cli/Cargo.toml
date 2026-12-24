@@ -1,0 +1,30 @@
+[package]
+name = "opon-cli"
+description = "The opon command."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = ["intl", "crypto"]
+# `Intl`, with the data of common locales or of all.
+intl = ["opon-vm/intl"]
+intl-full = ["opon-vm/intl-full"]
+# Cryptography and TLS for programs written for Node.
+crypto = ["opon-node/crypto"]
+
+[dependencies]
+opon-vm.workspace = true
+opon-std.workspace = true
+opon-node.workspace = true
+opon-jit.workspace = true
+opon-syntax.workspace = true
+opon-bytecode.workspace = true
+libc = "0.2"
+opon-num.workspace = true
+opon-test262 = { path = "../opon-test262" }
+
+[[bin]]
+name = "opon"
+path = "src/main.rs"

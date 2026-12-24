@@ -1,0 +1,19 @@
+[package]
+name = "opon-jit"
+description = "Baseline and optimizing JIT tiers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+opon-vm.workspace = true
+opon-bytecode.workspace = true
+opon-regexp.workspace = true
+opon-syntax.workspace = true
+libc = "0.2"
+
+# Runs itself once per program and setting.
+[[test]]
+name = "tiers"
+harness = false

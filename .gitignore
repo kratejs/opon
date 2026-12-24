@@ -1,0 +1,4 @@
+/target
+/test262
+*.log
+__pycache__/

@@ -1,0 +1,16 @@
+console.log({a:'x'.repeat(30),b:'y'.repeat(30),c:12345678901234});
+console.log({a:'x'.repeat(30),b:'y'.repeat(30)});
+console.log(new ArrayBuffer(4), new DataView(new ArrayBuffer(2)), new SharedArrayBuffer(2));
+console.log(new Map([[1,{a:2}]]).entries(), new Map([[1,2]]).keys(), new Set([5]).values(), [1][Symbol.iterator]());
+console.log(new WeakRef({a:1}), new WeakMap(), new WeakSet(), Promise.reject(new TypeError('x')).catch(()=>{}), Promise.resolve(4));
+class A{ constructor(){this.x=1} static s=1}; class B extends A{}; console.log(A,B,new B, function(){}, ()=>1, async()=>{}, function*g(){}, Object.assign(function f(){}, {q:1}));
+console.log(Object.create(null), Object.create({}), Object.create(A.prototype), Object.create(Object.create(null)));
+console.log([,1,,,2], Object.assign([1,2],{k:3}), [undefined,null], (function(){return arguments})(1,2));
+const o={n:{n:{n:{n:1}}}}; o.self=o; console.log(o); 
+console.log(new Error('boom',{cause:'c'}).message, [new RangeError('r')].length, new Number(3), new String('abc'), Object(Symbol('q')), Object(1n), new Date(0), new Date(NaN), /a/g);
+console.log({get a(){return 1}, set b(v){}, get c(){return 1}, set c(v){}, [Symbol('s')]:1, 'a-b':2, __proto__:null});
+console.log(Array.from({length:120},(_, i)=>i)); console.log(['aaa','bb','c','dddd','eeeee','f','g','hhh']);
+console.log('%s %d %i %f %j %o %O %% %c x', 'a', 1.5, 1.5, '2.5', {a:1}, [1], {b:2}, 'css', 'extra', {z:1});
+console.log("it's", ["it's", 'a"b\'c', 'a\nb', '\x1b\u{1F600}\ud800']); console.log(new Proxy({a:1},{}), new Proxy(function f(){},{}));
+console.log({a:'line1\nline2'.repeat(12)}); console.log(-0, [-0], 1e21, 5n, [5n], Symbol('a'), globalThis.structuredClone, Math, JSON);
+console.log(new Map([['a',{b:[1,2,{c:3}]}]]), new Set(['a',[1]]), new Uint8Array(3), new Float64Array([1.5,2]), new (class Foo extends Map{})([[1,2]]));

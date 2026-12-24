@@ -1,0 +1,33 @@
+Opon
+Copyright 2026 The Opon Authors
+
+This product includes software developed as part of the Opon project
+(https://github.com/kratejs/opon).
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+Under section 4(d) of the License, any redistribution of this work or of
+a Derivative Work, including a fork, must retain this NOTICE file, or the
+attribution notices it contains, in at least one of the places that section
+describes.
+
+Parts of the compiler and of the JIT are adapted from Velo, by the Velo
+Authors.
+
+Some crates contain or are derived from third-party works, which stay under
+their own licenses. Their notices are in these files, and apply to the crates
+that contain them:
+
+- crates/opon/LICENSE-rquickjs, crates/opon-macro/LICENSE-rquickjs:
+  rquickjs (MIT)
+- crates/opon-num/THIRD-PARTY.md:
+  fdlibm, Arm Optimized Routines (MIT), V8 (BSD-3-Clause)
+- crates/opon-intl/THIRD-PARTY.md:
+  Unicode CLDR and ICU4X (Unicode-3.0)
+- crates/opon-regexp/THIRD-PARTY.md:
+  Unicode Character Database (Unicode-3.0)
+- crates/opon-node/vendor/LICENSE, and the LICENSE files in
+  crates/opon-node/vendor/deps:
+  Node.js (MIT), acorn (MIT), minimatch (BlueOak-1.0.0), undici (MIT)
+- crates/opon-node-crypto/src/compress/ruzstd/LICENSE:
+  ruzstd (MIT)

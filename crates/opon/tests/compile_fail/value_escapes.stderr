@@ -1,0 +1,13 @@
+error[E0521]: borrowed data escapes outside of closure
+ --> tests/compile_fail/value_escapes.rs:8:9
+  |
+6 |     let mut kept: Option<Value> = None;
+  |         -------- `kept` declared here, outside of the closure body
+7 |     ctx.with(|ctx| {
+  |               --- `ctx` is a reference that is only valid in the closure body
+8 |         kept = Some(ctx.globals().into_value());
+  |         ^^^^ `ctx` escapes the closure body here
+  |
+  = note: requirement occurs because of the type `opon::Value<'_>`, which makes the generic argument `'_` invariant
+  = note: the struct `opon::Value<'js>` is invariant over the parameter `'js`
+  = help: see <https://doc.rust-lang.org/nomicon/subtyping.html> for more information about variance

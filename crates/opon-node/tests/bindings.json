@@ -1,0 +1,1860 @@
+{
+ "async_context_frame": {
+  "getContinuationPreservedEmbedderData": "function",
+  "setContinuationPreservedEmbedderData": "function"
+ },
+ "async_wrap": {
+  "Providers": "object",
+  "async_hook_fields": "object",
+  "async_id_fields": "object",
+  "async_ids_stack": "object",
+  "clearAsyncIdStack": "function",
+  "constants": "object",
+  "executionAsyncResource": "function",
+  "execution_async_resources": "object",
+  "getPromiseHooks": "function",
+  "popAsyncContext": "function",
+  "pushAsyncContext": "function",
+  "queueDestroyAsyncId": "function",
+  "registerDestroyHook": "function",
+  "setCallbackTrampoline": "function",
+  "setPromiseHooks": "function",
+  "setupHooks": "function"
+ },
+ "blob": {
+  "concat": "function",
+  "createBlob": "function",
+  "createBlobFromFilePath": "function",
+  "getDataObject": "function",
+  "revokeObjectURL": "function",
+  "storeDataObject": "function"
+ },
+ "block_list": {
+  "AF_INET": "number",
+  "AF_INET6": "number",
+  "BlockList": {
+   "methods": [
+    "addAddress",
+    "addAddresses",
+    "addRange",
+    "addSubnet",
+    "check",
+    "checkString",
+    "clear",
+    "getRules",
+    "getSize",
+    "removeAddress",
+    "removeRange",
+    "removeSubnet"
+   ]
+  },
+  "SocketAddress": {
+   "methods": [
+    "detail",
+    "flowlabel",
+    "legacyDetail"
+   ]
+  }
+ },
+ "buffer": {
+  "asciiSlice": "function",
+  "asciiWriteStatic": "function",
+  "atob": "function",
+  "base64Slice": "function",
+  "base64Write": "function",
+  "base64urlSlice": "function",
+  "base64urlWrite": "function",
+  "btoa": "function",
+  "byteLengthUtf8": "function",
+  "compare": "function",
+  "compareOffset": "function",
+  "copy": "function",
+  "copyArrayBuffer": "function",
+  "createUnsafeArrayBuffer": "function",
+  "fill": "function",
+  "hexSlice": "function",
+  "hexWrite": "function",
+  "indexOfBuffer": "function",
+  "indexOfNumber": "function",
+  "indexOfString": "function",
+  "isAscii": "function",
+  "isUtf8": "function",
+  "kMaxLength": "number",
+  "kStringMaxLength": "number",
+  "latin1Slice": "function",
+  "latin1WriteStatic": "function",
+  "setDetachKey": "function",
+  "swap16": "function",
+  "swap32": "function",
+  "swap64": "function",
+  "ucs2Slice": "function",
+  "ucs2Write": "function",
+  "utf8Slice": "function",
+  "utf8WriteStatic": "function"
+ },
+ "builtins": {
+  "builtinCategories": "object",
+  "builtinIds": "object",
+  "compileFunction": "function",
+  "config": "string",
+  "getCacheUsage": "function",
+  "hasCachedBuiltins": "function",
+  "importBuiltinSourceTextModule": "function",
+  "natives": "object",
+  "setInternalLoaders": "function"
+ },
+ "cares_wrap": {
+  "AF_INET": "number",
+  "AF_INET6": "number",
+  "AF_UNSPEC": "number",
+  "AI_ADDRCONFIG": "number",
+  "AI_ALL": "number",
+  "AI_V4MAPPED": "number",
+  "ChannelWrap": {
+   "methods": [
+    "cancel",
+    "getHostByAddr",
+    "getServers",
+    "queryA",
+    "queryAaaa",
+    "queryAny",
+    "queryCaa",
+    "queryCname",
+    "queryMx",
+    "queryNaptr",
+    "queryNs",
+    "queryPtr",
+    "querySoa",
+    "querySrv",
+    "queryTlsa",
+    "queryTxt",
+    "setLocalAddress",
+    "setServers"
+   ]
+  },
+  "DNS_ORDER_IPV4_FIRST": "number",
+  "DNS_ORDER_IPV6_FIRST": "number",
+  "DNS_ORDER_VERBATIM": "number",
+  "GetAddrInfoReqWrap": "function",
+  "GetNameInfoReqWrap": "function",
+  "QueryReqWrap": "function",
+  "canonicalizeIP": "function",
+  "convertIpv6StringToBuffer": "function",
+  "getaddrinfo": "function",
+  "getnameinfo": "function",
+  "strerror": "function"
+ },
+ "cjs_lexer": {
+  "parse": "function"
+ },
+ "config": {
+  "bits": "number",
+  "fipsMode": "boolean",
+  "getDefaultLocale": "function",
+  "hasInspector": "boolean",
+  "hasIntl": "boolean",
+  "hasNodeOptions": "boolean",
+  "hasOpenSSL": "boolean",
+  "hasTracing": "boolean",
+  "isDebugBuild": "boolean",
+  "noBrowserGlobals": "boolean",
+  "openSSLIsBoringSSL": "boolean"
+ },
+ "constants": {
+  "crypto": "object",
+  "fs": "object",
+  "internal": "object",
+  "os": "object",
+  "trace": "object",
+  "zlib": "object"
+ },
+ "contextify": {
+  "ContextifyScript": {
+   "methods": [
+    "createCachedData",
+    "runInContext"
+   ]
+  },
+  "compileFunction": "function",
+  "compileFunctionForCJSLoader": "function",
+  "constants": "object",
+  "containsModuleSyntax": "function",
+  "makeContext": "function",
+  "measureMemory": "function",
+  "startSigintWatchdog": "function",
+  "stopSigintWatchdog": "function",
+  "watchdogHasPendingSigint": "function"
+ },
+ "credentials": {
+  "getTempDir": "function",
+  "getegid": "function",
+  "geteuid": "function",
+  "getgid": "function",
+  "getgroups": "function",
+  "getuid": "function",
+  "implementsPosixCredentials": "boolean",
+  "initgroups": "function",
+  "safeGetenv": "function",
+  "setegid": "function",
+  "seteuid": "function",
+  "setgid": "function",
+  "setgroups": "function",
+  "setuid": "function"
+ },
+ "crypto": {
+  "AESCipherJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "Argon2Job": {
+   "methods": [
+    "run"
+   ]
+  },
+  "CShakeJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "ChaCha20Poly1305CipherJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "CheckPrimeJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "CipherBase": {
+   "methods": [
+    "final",
+    "getAuthTag",
+    "setAAD",
+    "setAuthTag",
+    "setAutoPadding",
+    "update"
+   ]
+  },
+  "DHBitsJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "DHKeyExportJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "DhKeyPairGenJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "DiffieHellman": {
+   "methods": [
+    "computeSecret",
+    "generateKeys",
+    "getGenerator",
+    "getPrime",
+    "getPrivateKey",
+    "getPublicKey",
+    "setPrivateKey",
+    "setPublicKey"
+   ]
+  },
+  "DiffieHellmanGroup": {
+   "methods": [
+    "computeSecret",
+    "generateKeys",
+    "getGenerator",
+    "getPrime",
+    "getPrivateKey",
+    "getPublicKey",
+    "setPrivateKey",
+    "setPublicKey"
+   ]
+  },
+  "DsaKeyPairGenJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "ECDH": {
+   "methods": [
+    "computeSecret",
+    "generateKeys",
+    "getPrivateKey",
+    "getPublicKey",
+    "setPrivateKey",
+    "setPublicKey"
+   ]
+  },
+  "ECDHConvertKey": "function",
+  "ECKeyExportJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "EcKeyPairGenJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "HKDFJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "Hash": {
+   "methods": [
+    "digest",
+    "update"
+   ]
+  },
+  "HashJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "Hmac": {
+   "methods": [
+    "digest",
+    "init",
+    "update"
+   ]
+  },
+  "HmacJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "KEMDecapsulateJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "KEMEncapsulateJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "KangarooTwelveJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "KeyObjectHandle": {
+   "methods": [
+    "checkEcKeyData",
+    "equals",
+    "export",
+    "exportECPrivateRaw",
+    "exportECPublicRaw",
+    "exportJwk",
+    "getAsymmetricKeyType",
+    "getKeyType",
+    "getSymmetricKeySize",
+    "init",
+    "keyDetail",
+    "rawPrivateKey",
+    "rawPublicKey",
+    "rawSeed"
+   ]
+  },
+  "KmacJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "Mac": {
+   "methods": [
+    "final",
+    "update"
+   ]
+  },
+  "NamedKeyPairGenJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "OPENSSL_EC_EXPLICIT_CURVE": "number",
+  "OPENSSL_EC_NAMED_CURVE": "number",
+  "PBKDF2Job": {
+   "methods": [
+    "run"
+   ]
+  },
+  "RSACipherJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "RSAKeyExportJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "RSA_PKCS1_PSS_PADDING": "number",
+  "RandomBytesJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "RandomPrimeJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "RsaKeyPairGenJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "ScryptJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "SecretKeyGenJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "SecureContext": {
+   "methods": [
+    "_external",
+    "addCACert",
+    "addCRL",
+    "addRootCerts",
+    "close",
+    "enableTicketKeyCallback",
+    "getCertificate",
+    "getIssuer",
+    "getMaxProto",
+    "getMinProto",
+    "getTicketKeys",
+    "init",
+    "loadPKCS12",
+    "setAllowPartialTrustChain",
+    "setCert",
+    "setCertificateCompression",
+    "setCipherSuites",
+    "setCiphers",
+    "setClientCertEngine",
+    "setDHParam",
+    "setECDHCurve",
+    "setEngineKey",
+    "setKey",
+    "setMaxProto",
+    "setMinProto",
+    "setOptions",
+    "setSessionIdContext",
+    "setSessionTimeout",
+    "setSigalgs",
+    "setTicketKeys"
+   ]
+  },
+  "Sign": {
+   "methods": [
+    "init",
+    "sign",
+    "update"
+   ]
+  },
+  "SignJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "TurboShakeJob": {
+   "methods": [
+    "run"
+   ]
+  },
+  "Verify": {
+   "methods": [
+    "init",
+    "update",
+    "verify"
+   ]
+  },
+  "X509_CHECK_FLAG_ALWAYS_CHECK_SUBJECT": "number",
+  "X509_CHECK_FLAG_MULTI_LABEL_WILDCARDS": "number",
+  "X509_CHECK_FLAG_NEVER_CHECK_SUBJECT": "number",
+  "X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS": "number",
+  "X509_CHECK_FLAG_NO_WILDCARDS": "number",
+  "X509_CHECK_FLAG_SINGLE_LABEL_SUBDOMAINS": "number",
+  "addBlockedSPKIForTesting": "function",
+  "certExportChallenge": "function",
+  "certExportPublicKey": "function",
+  "certVerifySpkac": "function",
+  "clearBlockedSPKIsForTesting": "function",
+  "createCryptoKeyClass": "function",
+  "createNativeKeyObjectClass": "function",
+  "createX509CertificateClass": "function",
+  "getBundledRootCertificates": "function",
+  "getCachedAliases": "function",
+  "getCachedMacAliases": "function",
+  "getCertificateCompressionAlgorithms": "function",
+  "getCipherInfo": "function",
+  "getCiphers": "function",
+  "getCryptoKeySlots": "function",
+  "getCurves": "function",
+  "getExtraCACertificates": "function",
+  "getFipsCrypto": "function",
+  "getFipsCryptoGeneration": "function",
+  "getHashes": "function",
+  "getKeyObjectSlots": "function",
+  "getMacs": "function",
+  "getOpenSSLSecLevelCrypto": "function",
+  "getPqcKeyTypes": "function",
+  "getSSLCiphers": "function",
+  "getSystemCACertificates": "function",
+  "getUserRootCertificates": "function",
+  "isCryptoKey": "function",
+  "isKeyObject": "function",
+  "isX509Certificate": "function",
+  "kCryptoJobAsync": "number",
+  "kCryptoJobSync": "number",
+  "kCryptoJobWebCrypto": "number",
+  "kKEMDecapsulate": "number",
+  "kKEMEncapsulate": "number",
+  "kKeyEncodingPKCS1": "number",
+  "kKeyEncodingPKCS8": "number",
+  "kKeyEncodingSEC1": "number",
+  "kKeyEncodingSPKI": "number",
+  "kKeyFormatDER": "number",
+  "kKeyFormatJWK": "number",
+  "kKeyFormatPEM": "number",
+  "kKeyFormatRawPrivate": "number",
+  "kKeyFormatRawPublic": "number",
+  "kKeyFormatRawSeed": "number",
+  "kKeyFormatStore": "number",
+  "kKeyTypePrivate": "number",
+  "kKeyTypePublic": "number",
+  "kKeyTypeSecret": "number",
+  "kKeyVariantAES_CBC_128": "number",
+  "kKeyVariantAES_CBC_192": "number",
+  "kKeyVariantAES_CBC_256": "number",
+  "kKeyVariantAES_CTR_128": "number",
+  "kKeyVariantAES_CTR_192": "number",
+  "kKeyVariantAES_CTR_256": "number",
+  "kKeyVariantAES_GCM_128": "number",
+  "kKeyVariantAES_GCM_192": "number",
+  "kKeyVariantAES_GCM_256": "number",
+  "kKeyVariantAES_KW_128": "number",
+  "kKeyVariantAES_KW_192": "number",
+  "kKeyVariantAES_KW_256": "number",
+  "kKeyVariantAES_OCB_128": "number",
+  "kKeyVariantAES_OCB_192": "number",
+  "kKeyVariantAES_OCB_256": "number",
+  "kKeyVariantRSA_OAEP": "number",
+  "kKeyVariantRSA_PSS": "number",
+  "kKeyVariantRSA_SSA_PKCS1_v1_5": "number",
+  "kSigEncDER": "number",
+  "kSigEncP1363": "number",
+  "kSignJobModeSign": "number",
+  "kSignJobModeVerify": "number",
+  "kTypeArgon2d": "number",
+  "kTypeArgon2i": "number",
+  "kTypeArgon2id": "number",
+  "kWebCryptoCipherDecrypt": "number",
+  "kWebCryptoCipherEncrypt": "number",
+  "kWebCryptoKeyFormatJWK": "number",
+  "kWebCryptoKeyFormatPKCS8": "number",
+  "kWebCryptoKeyFormatRaw": "number",
+  "kWebCryptoKeyFormatSPKI": "number",
+  "oneShotDigest": "function",
+  "parsePKCS12": "function",
+  "parseX509": "function",
+  "privateDecrypt": "function",
+  "privateEncrypt": "function",
+  "publicDecrypt": "function",
+  "publicEncrypt": "function",
+  "resetRootCertStore": "function",
+  "secureBuffer": "function",
+  "secureHeapUsed": "function",
+  "setEngine": "function",
+  "setFipsCrypto": "function",
+  "setupFipsIndicatorChannel": "function",
+  "startLoadingCertificatesOffThread": "function",
+  "testFipsCrypto": "function",
+  "timingSafeEqual": "function"
+ },
+ "diagnostics_channel": {
+  "linkNativeChannel": "function",
+  "notifyChannelActive": "function",
+  "notifyChannelInactive": "function",
+  "subscribers": "object"
+ },
+ "encoding_binding": {
+  "decodeUTF8": "function",
+  "encodeInto": "function",
+  "encodeIntoResults": "object",
+  "encodeUtf8String": "function",
+  "toASCII": "function",
+  "toUnicode": "function"
+ },
+ "errors": {
+  "exitCodes": "object",
+  "getErrorSourcePositions": "function",
+  "noSideEffectsToString": "function",
+  "setEnhanceStackForFatalException": "function",
+  "setGetSourceMapErrorSource": "function",
+  "setMaybeCacheGeneratedSourceMap": "function",
+  "setPrepareStackTraceCallback": "function",
+  "setSourceMapsEnabled": "function",
+  "triggerUncaughtException": "function"
+ },
+ "fs": {
+  "FSReqCallback": "function",
+  "FileHandle": {
+   "methods": [
+    "_externalStream",
+    "bytesRead",
+    "bytesWritten",
+    "close",
+    "closeSync",
+    "fd",
+    "isStreamBase",
+    "onread",
+    "readStart",
+    "readStop",
+    "releaseFD",
+    "shutdown",
+    "useUserBuffer",
+    "writeAsciiString",
+    "writeBuffer",
+    "writeLatin1String",
+    "writeUcs2String",
+    "writeUtf8String",
+    "writev"
+   ]
+  },
+  "StatWatcher": {
+   "methods": [
+    "start"
+   ]
+  },
+  "access": "function",
+  "bigintStatFsValues": "object",
+  "bigintStatValues": "object",
+  "chmod": "function",
+  "chown": "function",
+  "close": "function",
+  "copyFile": "function",
+  "cpSyncCheckPaths": "function",
+  "cpSyncCopyDir": "function",
+  "cpSyncOverrideFile": "function",
+  "existsSync": "function",
+  "fchmod": "function",
+  "fchown": "function",
+  "fdatasync": "function",
+  "fstat": "function",
+  "fsync": "function",
+  "ftruncate": "function",
+  "futimes": "function",
+  "getFormatOfExtensionlessFile": "function",
+  "internalModuleStat": "function",
+  "kFsStatsFieldsNumber": "number",
+  "kUsePromises": "symbol",
+  "lchown": "function",
+  "legacyMainResolve": "function",
+  "link": "function",
+  "lstat": "function",
+  "lutimes": "function",
+  "mkdir": "function",
+  "mkdtemp": "function",
+  "open": "function",
+  "openFileHandle": "function",
+  "read": "function",
+  "readBuffers": "function",
+  "readFileUtf8": "function",
+  "readdir": "function",
+  "readlink": "function",
+  "realpath": "function",
+  "rename": "function",
+  "rmSync": "function",
+  "rmdir": "function",
+  "stat": "function",
+  "statFsValues": "object",
+  "statValues": "object",
+  "statfs": "function",
+  "symlink": "function",
+  "unlink": "function",
+  "utimes": "function",
+  "writeBuffer": "function",
+  "writeBuffers": "function",
+  "writeFileUtf8": "function",
+  "writeString": "function"
+ },
+ "fs_dir": {
+  "DirHandle": {
+   "methods": [
+    "close",
+    "read"
+   ]
+  },
+  "opendir": "function",
+  "opendirSync": "function"
+ },
+ "fs_event_wrap": {
+  "FSEvent": {
+   "methods": [
+    "initialized",
+    "start"
+   ]
+  }
+ },
+ "heap_utils": {
+  "buildEmbedderGraph": "function",
+  "createHeapSnapshotStream": "function",
+  "triggerHeapSnapshot": "function"
+ },
+ "http2": {
+  "Http2Session": {
+   "methods": [
+    "altsvc",
+    "consume",
+    "destroy",
+    "goaway",
+    "hasPendingData",
+    "localSettings",
+    "origin",
+    "ping",
+    "receive",
+    "refreshState",
+    "remoteSettings",
+    "request",
+    "setGracefulClose",
+    "setLocalWindowSize",
+    "setNextStreamID",
+    "settings",
+    "updateChunksSent"
+   ]
+  },
+  "Http2Stream": {
+   "methods": [
+    "_externalStream",
+    "bytesRead",
+    "bytesWritten",
+    "destroy",
+    "fd",
+    "id",
+    "info",
+    "isStreamBase",
+    "onread",
+    "priority",
+    "pushPromise",
+    "readStart",
+    "readStop",
+    "refreshState",
+    "respond",
+    "rstStream",
+    "shutdown",
+    "trailers",
+    "useUserBuffer",
+    "writeAsciiString",
+    "writeBuffer",
+    "writeLatin1String",
+    "writeUcs2String",
+    "writeUtf8String",
+    "writev"
+   ]
+  },
+  "constants": "object",
+  "kBitfield": "number",
+  "kSessionFrameErrorListenerCount": "number",
+  "kSessionHasAltsvcListeners": "number",
+  "kSessionHasPingListeners": "number",
+  "kSessionHasRemoteSettingsListeners": "number",
+  "kSessionMaxInvalidFrames": "number",
+  "kSessionMaxRejectedStreams": "number",
+  "kSessionPriorityListenerCount": "number",
+  "kSessionRemoteSettingsIsUpToDate": "number",
+  "kSessionUint8FieldCount": "number",
+  "nameForErrorCode": "object",
+  "nghttp2ErrorString": "function",
+  "optionsBuffer": "object",
+  "packSettings": "function",
+  "refreshDefaultSettings": "function",
+  "sessionState": "object",
+  "sessionStats": "object",
+  "setCallbackFunctions": "function",
+  "settingsBuffer": "object",
+  "streamState": "object",
+  "streamStats": "object"
+ },
+ "http_parser": {
+  "ConnectionsList": {
+   "methods": [
+    "active",
+    "all",
+    "expired",
+    "idle"
+   ]
+  },
+  "HTTPParser": {
+   "methods": [
+    "close",
+    "consume",
+    "execute",
+    "finish",
+    "free",
+    "getCurrentBuffer",
+    "initialize",
+    "pause",
+    "remove",
+    "resume",
+    "unconsume"
+   ]
+  },
+  "allMethods": "object",
+  "methods": "object"
+ },
+ "icu": {
+  "decode": "function",
+  "getConverter": "function",
+  "getStringWidth": "function",
+  "hasConverter": "function",
+  "icuErrName": "function",
+  "transcode": "function"
+ },
+ "inspector": {
+  "Connection": {
+   "methods": [
+    "disconnect",
+    "dispatch"
+   ]
+  },
+  "MainThreadConnection": {
+   "methods": [
+    "disconnect",
+    "dispatch"
+   ]
+  },
+  "asyncTaskCanceled": "function",
+  "asyncTaskFinished": "function",
+  "asyncTaskScheduled": "function",
+  "asyncTaskStarted": "function",
+  "callAndPauseOnStart": "function",
+  "console": "object",
+  "consoleCall": "function",
+  "emitProtocolEvent": "function",
+  "isEnabled": "function",
+  "open": "function",
+  "putNetworkResource": "function",
+  "registerAsyncHook": "function",
+  "setConsoleExtensionInstaller": "function",
+  "setupNetworkTracking": "function",
+  "url": "function",
+  "waitForDebugger": "function"
+ },
+ "ipc_serdes": {
+  "deserialize": "function",
+  "serialize": "function"
+ },
+ "js_stream": {
+  "JSStream": {
+   "methods": [
+    "_externalStream",
+    "bytesRead",
+    "bytesWritten",
+    "emitEOF",
+    "fd",
+    "finishShutdown",
+    "finishWrite",
+    "isStreamBase",
+    "onread",
+    "readBuffer",
+    "readStart",
+    "readStop",
+    "shutdown",
+    "useUserBuffer",
+    "writeAsciiString",
+    "writeBuffer",
+    "writeLatin1String",
+    "writeUcs2String",
+    "writeUtf8String",
+    "writev"
+   ]
+  }
+ },
+ "locks": {
+  "LOCK_MODE_EXCLUSIVE": "string",
+  "LOCK_MODE_SHARED": "string",
+  "LOCK_STOLEN_ERROR": "string",
+  "query": "function",
+  "request": "function"
+ },
+ "messaging": {
+  "DOMException": {
+   "methods": [
+    "ABORT_ERR",
+    "DATA_CLONE_ERR",
+    "DOMSTRING_SIZE_ERR",
+    "HIERARCHY_REQUEST_ERR",
+    "INDEX_SIZE_ERR",
+    "INUSE_ATTRIBUTE_ERR",
+    "INVALID_ACCESS_ERR",
+    "INVALID_CHARACTER_ERR",
+    "INVALID_MODIFICATION_ERR",
+    "INVALID_NODE_TYPE_ERR",
+    "INVALID_STATE_ERR",
+    "NAMESPACE_ERR",
+    "NETWORK_ERR",
+    "NOT_FOUND_ERR",
+    "NOT_SUPPORTED_ERR",
+    "NO_DATA_ALLOWED_ERR",
+    "NO_MODIFICATION_ALLOWED_ERR",
+    "QUOTA_EXCEEDED_ERR",
+    "SECURITY_ERR",
+    "SYNTAX_ERR",
+    "TIMEOUT_ERR",
+    "TYPE_MISMATCH_ERR",
+    "URL_MISMATCH_ERR",
+    "VALIDATION_ERR",
+    "WRONG_DOCUMENT_ERR",
+    "code",
+    "message",
+    "name"
+   ]
+  },
+  "MessageChannel": "function",
+  "MessagePort": {
+   "methods": [
+    "postMessage",
+    "start"
+   ]
+  },
+  "broadcastChannel": "function",
+  "drainMessagePort": "function",
+  "exposeLazyDOMExceptionProperty": "function",
+  "moveMessagePortToContext": "function",
+  "receiveMessageOnPort": "function",
+  "setDeserializerCreateObjectFunction": "function",
+  "stopMessagePort": "function",
+  "structuredClone": "function"
+ },
+ "mksnapshot": {
+  "anonymousMainPath": "string",
+  "compileSerializeMain": "function",
+  "isBuildingSnapshotBuffer": "object",
+  "runEmbedderPreload": "function",
+  "setDeserializeCallback": "function",
+  "setDeserializeMainFunction": "function",
+  "setSerializeCallback": "function"
+ },
+ "module_wrap": {
+  "ModuleWrap": {
+   "methods": [
+    "createCachedData",
+    "evaluate",
+    "evaluateSync",
+    "getError",
+    "getModuleRequests",
+    "getModuleSourceObject",
+    "getNamespace",
+    "getStatus",
+    "instantiate",
+    "link",
+    "setExport",
+    "setModuleSourceObject"
+   ]
+  },
+  "createRequiredModuleFacade": "function",
+  "kErrored": "number",
+  "kEvaluated": "number",
+  "kEvaluating": "number",
+  "kEvaluationPhase": "number",
+  "kInstantiated": "number",
+  "kInstantiating": "number",
+  "kSourcePhase": "number",
+  "kUninstantiated": "number",
+  "setImportModuleDynamicallyCallback": "function",
+  "setInitializeImportMetaObjectCallback": "function",
+  "throwIfPromiseRejected": "function"
+ },
+ "modules": {
+  "cachedCodeTypes": "object",
+  "compileCacheStatus": "object",
+  "enableCompileCache": "function",
+  "flushCompileCache": "function",
+  "getCompileCacheDir": "function",
+  "getCompileCacheEntry": "function",
+  "getNearestParentPackageJSON": "function",
+  "getNearestParentPackageJSONType": "function",
+  "getPackageScopeConfig": "function",
+  "getPackageType": "function",
+  "moduleFormats": "object",
+  "readPackageJSON": "function",
+  "saveCompileCacheEntry": "function",
+  "setLazyPathHelpers": "function"
+ },
+ "options": {
+  "envSettings": "object",
+  "getCLIOptionsInfo": "function",
+  "getCLIOptionsValues": "function",
+  "getEmbedderOptions": "function",
+  "getEnvOptionsInputType": "function",
+  "getNamespaceOptionsInputType": "function",
+  "getOptionsAsFlags": "function",
+  "types": "object"
+ },
+ "os": {
+  "getAvailableParallelism": "function",
+  "getCPUs": "function",
+  "getFreeMem": "function",
+  "getHomeDirectory": "function",
+  "getHostname": "function",
+  "getInterfaceAddresses": "function",
+  "getLoadAvg": "function",
+  "getOSInformation": "function",
+  "getPriority": "function",
+  "getTotalMem": "function",
+  "getUptime": "function",
+  "getUserInfo": "function",
+  "isBigEndian": "boolean",
+  "setPriority": "function"
+ },
+ "performance": {
+  "Histogram": {
+   "methods": [
+    "add",
+    "cliffsD",
+    "cohensD",
+    "countBigInt",
+    "exceedsBigInt",
+    "export",
+    "ksTest",
+    "linearBuckets",
+    "logBuckets",
+    "mannWhitneyTest",
+    "maxBigInt",
+    "meanCI",
+    "minBigInt",
+    "percentileBigInt",
+    "percentileCI",
+    "percentiles",
+    "percentilesAt",
+    "percentilesBigInt",
+    "qrde",
+    "recordCorrected",
+    "subtract",
+    "welchTest"
+   ]
+  },
+  "SlidingWindowHistogram": {
+   "methods": [
+    "reset",
+    "snapshot"
+   ]
+  },
+  "constants": "object",
+  "createELDHistogram": "function",
+  "installGarbageCollectionTracking": "function",
+  "loopIdleTime": "function",
+  "markBootstrapComplete": "function",
+  "milestones": "object",
+  "notify": "function",
+  "now": "function",
+  "observerCounts": "object",
+  "removeGarbageCollectionTracking": "function",
+  "setupObservers": "function",
+  "uvMetricsBuffer": "object",
+  "uvMetricsInfo": "function"
+ },
+ "permission": {
+  "drop": "function",
+  "has": "function"
+ },
+ "pipe_wrap": {
+  "Pipe": {
+   "methods": [
+    "bind",
+    "connect",
+    "fchmod",
+    "listen",
+    "open"
+   ]
+  },
+  "PipeConnectWrap": "function",
+  "constants": "object"
+ },
+ "process_methods": {
+  "_debugEnd": "function",
+  "_debugProcess": "function",
+  "_getActiveHandles": "function",
+  "_getActiveRequests": "function",
+  "_kill": "function",
+  "_rawDebug": "function",
+  "abort": "function",
+  "availableMemory": "function",
+  "causeSegfault": "function",
+  "chdir": "function",
+  "constrainedMemory": "function",
+  "cpuUsage": "function",
+  "cwd": "function",
+  "dlopen": "function",
+  "execve": "function",
+  "getActiveResourcesInfo": "function",
+  "hrtime": "function",
+  "hrtimeBigInt": "function",
+  "hrtimeBuffer": "object",
+  "loadEnvFile": "function",
+  "memoryUsage": "function",
+  "patchProcessObject": "function",
+  "reallyExit": "function",
+  "resetStdioForTesting": "function",
+  "resourceUsage": "function",
+  "rss": "function",
+  "setEmitWarningSync": "function",
+  "threadCpuUsage": "function",
+  "umask": "function",
+  "uptime": "function"
+ },
+ "process_wrap": {
+  "Process": {
+   "methods": [
+    "kill",
+    "spawn"
+   ]
+  },
+  "constants": "object"
+ },
+ "profiler": {
+  "endCoverage": "function",
+  "setCoverageDirectory": "function",
+  "setSourceMapCacheGetter": "function",
+  "startCoverage": "function",
+  "stopCoverage": "function",
+  "takeCoverage": "function"
+ },
+ "report": {
+  "getCompact": "function",
+  "getDirectory": "function",
+  "getExcludeEnv": "function",
+  "getExcludeNetwork": "function",
+  "getFilename": "function",
+  "getReport": "function",
+  "getSignal": "function",
+  "setCompact": "function",
+  "setDirectory": "function",
+  "setExcludeEnv": "function",
+  "setExcludeNetwork": "function",
+  "setFilename": "function",
+  "setReportOnFatalError": "function",
+  "setReportOnSignal": "function",
+  "setReportOnUncaughtException": "function",
+  "setSignal": "function",
+  "shouldReportOnFatalError": "function",
+  "shouldReportOnSignal": "function",
+  "shouldReportOnUncaughtException": "function",
+  "writeReport": "function"
+ },
+ "sea": {
+  "getAsset": "function",
+  "getAssetKeys": "function",
+  "isExperimentalSeaWarningNeeded": "function",
+  "isSea": "function"
+ },
+ "serdes": {
+  "Deserializer": {
+   "methods": [
+    "_readRawBytes",
+    "getWireFormatVersion",
+    "readDouble",
+    "readHeader",
+    "readUint32",
+    "readUint64",
+    "readValue",
+    "transferArrayBuffer"
+   ]
+  },
+  "Serializer": {
+   "methods": [
+    "_setTreatArrayBufferViewsAsHostObjects",
+    "releaseBuffer",
+    "transferArrayBuffer",
+    "writeDouble",
+    "writeHeader",
+    "writeRawBytes",
+    "writeUint32",
+    "writeUint64",
+    "writeValue"
+   ]
+  }
+ },
+ "signal_wrap": {
+  "Signal": {
+   "methods": [
+    "start",
+    "stop"
+   ]
+  }
+ },
+ "spawn_sync": {
+  "spawn": "function"
+ },
+ "sqlite": {
+  "DatabaseSync": {
+   "methods": [
+    "aggregate",
+    "applyChangeset",
+    "close",
+    "createSession",
+    "createTagStore",
+    "deserialize",
+    "enableDefensive",
+    "enableLoadExtension",
+    "exec",
+    "function",
+    "loadExtension",
+    "location",
+    "open",
+    "prepare",
+    "serialize",
+    "setAuthorizer"
+   ]
+  },
+  "Session": {
+   "methods": [
+    "changeset",
+    "close",
+    "patchset"
+   ]
+  },
+  "StatementSync": {
+   "methods": [
+    "all",
+    "close",
+    "columns",
+    "get",
+    "iterate",
+    "run",
+    "setAllowBareNamedParameters",
+    "setAllowUnknownNamedParameters",
+    "setReadBigInts",
+    "setReturnArrays"
+   ]
+  },
+  "backup": "function",
+  "constants": "object"
+ },
+ "stream_pipe": {
+  "StreamPipe": {
+   "methods": [
+    "isClosed",
+    "pendingWrites",
+    "start",
+    "unpipe"
+   ]
+  }
+ },
+ "stream_wrap": {
+  "ShutdownWrap": "function",
+  "WriteWrap": "function",
+  "kArrayBufferOffset": "number",
+  "kBytesWritten": "number",
+  "kLastWriteErr": "number",
+  "kLastWriteWasAsync": "number",
+  "kReadBytesOrError": "number",
+  "streamBaseState": "object"
+ },
+ "string_decoder": {
+  "decode": "function",
+  "encodings": "object",
+  "flush": "function",
+  "kBufferedBytes": "number",
+  "kEncodingField": "number",
+  "kIncompleteCharactersEnd": "number",
+  "kIncompleteCharactersStart": "number",
+  "kMissingBytes": "number",
+  "kNumFields": "number",
+  "kSize": "number"
+ },
+ "symbols": {
+  "async_id_symbol": "symbol",
+  "builtin_source_text_module_hdo": "symbol",
+  "constructor_key_symbol": "symbol",
+  "fs_use_promises_symbol": "symbol",
+  "handle_onclose": "symbol",
+  "imported_cjs_symbol": "symbol",
+  "messaging_clone_symbol": "symbol",
+  "messaging_deserialize_symbol": "symbol",
+  "messaging_transfer_list_symbol": "symbol",
+  "messaging_transfer_symbol": "symbol",
+  "no_message_symbol": "symbol",
+  "oninit": "symbol",
+  "onpskexchange": "symbol",
+  "owner_symbol": "symbol",
+  "resource_symbol": "symbol",
+  "source_text_module_default_hdo": "symbol",
+  "trigger_async_id_symbol": "symbol",
+  "vm_context_no_contextify": "symbol",
+  "vm_dynamic_import_default_internal": "symbol",
+  "vm_dynamic_import_main_context_default": "symbol",
+  "vm_dynamic_import_missing_flag": "symbol",
+  "vm_dynamic_import_no_callback": "symbol"
+ },
+ "task_queue": {
+  "enqueueMicrotask": "function",
+  "promiseRejectEvents": "object",
+  "runMicrotasks": "function",
+  "setPromiseRejectCallback": "function",
+  "setTickCallback": "function",
+  "tickInfo": "object"
+ },
+ "tcp_wrap": {
+  "TCP": {
+   "methods": [
+    "bind",
+    "bind6",
+    "connect",
+    "connect6",
+    "getTypeOfService",
+    "getpeername",
+    "getsockname",
+    "listen",
+    "open",
+    "owner",
+    "reset",
+    "setKeepAlive",
+    "setNoDelay",
+    "setTypeOfService"
+   ]
+  },
+  "TCPConnectWrap": "function",
+  "constants": "object"
+ },
+ "timers": {
+  "getLibuvNow": "function",
+  "immediateInfo": "object",
+  "scheduleTimer": "function",
+  "setupTimers": "function",
+  "timeoutInfo": "object",
+  "toggleImmediateRef": "function",
+  "toggleTimerRef": "function"
+ },
+ "tls_wrap": {
+  "HAVE_SSL_TRACE": "number",
+  "TLSWrap": {
+   "methods": [
+    "_externalStream",
+    "bytesRead",
+    "bytesWritten",
+    "certCbDone",
+    "clientHelloDone",
+    "destroySSL",
+    "enableALPNCb",
+    "enableCertCb",
+    "enableKeylogCallback",
+    "enablePskCallback",
+    "enableSessionCallbacks",
+    "enableTrace",
+    "exportKeyingMaterial",
+    "fd",
+    "getALPNNegotiatedProtocol",
+    "getCertificate",
+    "getCipher",
+    "getEphemeralKeyInfo",
+    "getFinished",
+    "getPeerCertificate",
+    "getPeerFinished",
+    "getPeerX509Certificate",
+    "getProtocol",
+    "getServername",
+    "getSession",
+    "getSharedSigalgs",
+    "getTLSTicket",
+    "getX509Certificate",
+    "hasPeerCertificate",
+    "isSessionReused",
+    "isStreamBase",
+    "loadSession",
+    "newSessionDone",
+    "onread",
+    "readStart",
+    "readStop",
+    "receive",
+    "renegotiate",
+    "requestOCSP",
+    "setALPNProtocols",
+    "setKeyCert",
+    "setMaxSendFragment",
+    "setOCSPResponse",
+    "setPskIdentityHint",
+    "setServername",
+    "setSession",
+    "setVerifyMode",
+    "shutdown",
+    "start",
+    "useUserBuffer",
+    "verifyError",
+    "writeAsciiString",
+    "writeBuffer",
+    "writeLatin1String",
+    "writeQueueSize",
+    "writeUcs2String",
+    "writeUtf8String",
+    "writesIssuedByPrevListenerDone",
+    "writev"
+   ]
+  },
+  "wrap": "function"
+ },
+ "trace_events": {
+  "CategorySet": {
+   "methods": [
+    "disable",
+    "enable"
+   ]
+  },
+  "getCategoryEnabledBuffer": "function",
+  "getEnabledCategories": "function",
+  "hasAgent": "function",
+  "isTraceCategoryEnabled": "function",
+  "setTraceCategoryStateUpdateHandler": "function",
+  "trace": "function"
+ },
+ "tty_wrap": {
+  "TTY": {
+   "methods": [
+    "getWindowSize",
+    "setRawMode"
+   ]
+  },
+  "UV_TTY_MODE_IO": "number",
+  "UV_TTY_MODE_NORMAL": "number",
+  "UV_TTY_MODE_RAW_VT": "number",
+  "isTTY": "function"
+ },
+ "types": {
+  "isAnyArrayBuffer": "function",
+  "isArgumentsObject": "function",
+  "isArrayBuffer": "function",
+  "isAsyncFunction": "function",
+  "isBigIntObject": "function",
+  "isBooleanObject": "function",
+  "isBoxedPrimitive": "function",
+  "isDate": "function",
+  "isExternal": "function",
+  "isGeneratorFunction": "function",
+  "isGeneratorObject": "function",
+  "isMap": "function",
+  "isMapIterator": "function",
+  "isModuleNamespaceObject": "function",
+  "isNativeError": "function",
+  "isNumberObject": "function",
+  "isPromise": "function",
+  "isProxy": "function",
+  "isRegExp": "function",
+  "isSet": "function",
+  "isSetIterator": "function",
+  "isSharedArrayBuffer": "function",
+  "isStringObject": "function",
+  "isSymbolObject": "function",
+  "isWeakMap": "function",
+  "isWeakSet": "function"
+ },
+ "udp_wrap": {
+  "SendWrap": "function",
+  "UDP": {
+   "methods": [
+    "addMembership",
+    "addSourceSpecificMembership",
+    "bind",
+    "bind6",
+    "bufferSize",
+    "connect",
+    "connect6",
+    "disconnect",
+    "dropMembership",
+    "dropSourceSpecificMembership",
+    "fd",
+    "getSendQueueCount",
+    "getSendQueueSize",
+    "getpeername",
+    "getsockname",
+    "open",
+    "owner",
+    "recvStart",
+    "recvStop",
+    "send",
+    "send6",
+    "setBroadcast",
+    "setMulticastInterface",
+    "setMulticastLoopback",
+    "setMulticastTTL",
+    "setTTL"
+   ]
+  },
+  "constants": "object"
+ },
+ "url": {
+  "canParse": "function",
+  "domainToASCII": "function",
+  "domainToUnicode": "function",
+  "format": "function",
+  "getOrigin": "function",
+  "parse": "function",
+  "pathToFileURL": "function",
+  "update": "function",
+  "urlComponents": "object"
+ },
+ "url_pattern": {
+  "URLPattern": {
+   "methods": [
+    "exec",
+    "hasRegExpGroups",
+    "hash",
+    "hostname",
+    "password",
+    "pathname",
+    "port",
+    "protocol",
+    "search",
+    "test",
+    "username"
+   ]
+  }
+ },
+ "util": {
+  "arrayBufferViewHasBuffer": "function",
+  "constants": "object",
+  "constructSharedArrayBuffer": "function",
+  "defineLazyProperties": "function",
+  "getCallSites": "function",
+  "getCallerLocation": "function",
+  "getConstructorName": "function",
+  "getExternalValue": "function",
+  "getOwnNonIndexProperties": "function",
+  "getPromiseDetails": "function",
+  "getProxyDetails": "function",
+  "getSharedArrayBufferGrowable": "function",
+  "guessHandleType": "function",
+  "isAnyArrayBuffer": "function",
+  "isArrayBuffer": "function",
+  "isArrayBufferView": "function",
+  "isAsyncFunction": "function",
+  "isDataView": "function",
+  "isDate": "function",
+  "isExternal": "function",
+  "isInsideNodeModules": "function",
+  "isMap": "function",
+  "isMapIterator": "function",
+  "isNativeError": "function",
+  "isPromise": "function",
+  "isRegExp": "function",
+  "isSet": "function",
+  "isSetIterator": "function",
+  "isTypedArray": "function",
+  "isUint8Array": "function",
+  "markPromiseAsHandled": "function",
+  "parseEnv": "function",
+  "previewEntries": "function",
+  "privateSymbols": "object",
+  "shouldAbortOnUncaughtToggle": "object",
+  "sleep": "function"
+ },
+ "uv": {
+  "UV_E2BIG": "number",
+  "UV_EACCES": "number",
+  "UV_EADDRINUSE": "number",
+  "UV_EADDRNOTAVAIL": "number",
+  "UV_EAFNOSUPPORT": "number",
+  "UV_EAGAIN": "number",
+  "UV_EAI_ADDRFAMILY": "number",
+  "UV_EAI_AGAIN": "number",
+  "UV_EAI_BADFLAGS": "number",
+  "UV_EAI_BADHINTS": "number",
+  "UV_EAI_CANCELED": "number",
+  "UV_EAI_FAIL": "number",
+  "UV_EAI_FAMILY": "number",
+  "UV_EAI_MEMORY": "number",
+  "UV_EAI_NODATA": "number",
+  "UV_EAI_NONAME": "number",
+  "UV_EAI_OVERFLOW": "number",
+  "UV_EAI_PROTOCOL": "number",
+  "UV_EAI_SERVICE": "number",
+  "UV_EAI_SOCKTYPE": "number",
+  "UV_EALREADY": "number",
+  "UV_EBADF": "number",
+  "UV_EBUSY": "number",
+  "UV_ECANCELED": "number",
+  "UV_ECHARSET": "number",
+  "UV_ECONNABORTED": "number",
+  "UV_ECONNREFUSED": "number",
+  "UV_ECONNRESET": "number",
+  "UV_EDESTADDRREQ": "number",
+  "UV_EEXIST": "number",
+  "UV_EFAULT": "number",
+  "UV_EFBIG": "number",
+  "UV_EFTYPE": "number",
+  "UV_EHOSTDOWN": "number",
+  "UV_EHOSTUNREACH": "number",
+  "UV_EILSEQ": "number",
+  "UV_EINTR": "number",
+  "UV_EINVAL": "number",
+  "UV_EIO": "number",
+  "UV_EISCONN": "number",
+  "UV_EISDIR": "number",
+  "UV_ELOOP": "number",
+  "UV_EMFILE": "number",
+  "UV_EMLINK": "number",
+  "UV_EMSGSIZE": "number",
+  "UV_ENAMETOOLONG": "number",
+  "UV_ENETDOWN": "number",
+  "UV_ENETUNREACH": "number",
+  "UV_ENFILE": "number",
+  "UV_ENOBUFS": "number",
+  "UV_ENODATA": "number",
+  "UV_ENODEV": "number",
+  "UV_ENOENT": "number",
+  "UV_ENOEXEC": "number",
+  "UV_ENOMEM": "number",
+  "UV_ENONET": "number",
+  "UV_ENOPROTOOPT": "number",
+  "UV_ENOSPC": "number",
+  "UV_ENOSYS": "number",
+  "UV_ENOTCONN": "number",
+  "UV_ENOTDIR": "number",
+  "UV_ENOTEMPTY": "number",
+  "UV_ENOTSOCK": "number",
+  "UV_ENOTSUP": "number",
+  "UV_ENOTTY": "number",
+  "UV_ENXIO": "number",
+  "UV_EOF": "number",
+  "UV_EOVERFLOW": "number",
+  "UV_EPERM": "number",
+  "UV_EPIPE": "number",
+  "UV_EPROTO": "number",
+  "UV_EPROTONOSUPPORT": "number",
+  "UV_EPROTOTYPE": "number",
+  "UV_ERANGE": "number",
+  "UV_EREMOTEIO": "number",
+  "UV_EROFS": "number",
+  "UV_ESHUTDOWN": "number",
+  "UV_ESOCKTNOSUPPORT": "number",
+  "UV_ESPIPE": "number",
+  "UV_ESRCH": "number",
+  "UV_ETIMEDOUT": "number",
+  "UV_ETXTBSY": "number",
+  "UV_EUNATCH": "number",
+  "UV_EXDEV": "number",
+  "UV_UNKNOWN": "number",
+  "errname": "function",
+  "getErrorMap": "function",
+  "getErrorMessage": "function"
+ },
+ "v8": {
+  "GCProfiler": {
+   "methods": [
+    "start",
+    "stop"
+   ]
+  },
+  "cachedDataVersionTag": "function",
+  "detailLevel": "object",
+  "getCppHeapStatistics": "function",
+  "getHashSeed": "function",
+  "heapCodeStatisticsBuffer": "object",
+  "heapSpaceStatisticsBuffer": "object",
+  "heapStatisticsBuffer": "object",
+  "isStringOneByteRepresentation": "function",
+  "kBytecodeAndMetadataSizeIndex": "number",
+  "kCPUProfilerMetaDataSizeIndex": "number",
+  "kCodeAndMetadataSizeIndex": "number",
+  "kDoesZapGarbageIndex": "number",
+  "kExternalMemoryIndex": "number",
+  "kExternalScriptSourceSizeIndex": "number",
+  "kHeapSizeLimitIndex": "number",
+  "kHeapSpaces": "object",
+  "kMallocedMemoryIndex": "number",
+  "kNumberOfDetachedContextsIndex": "number",
+  "kNumberOfNativeContextsIndex": "number",
+  "kPeakMallocedMemoryIndex": "number",
+  "kPhysicalSpaceSizeIndex": "number",
+  "kSpaceAvailableSizeIndex": "number",
+  "kSpaceSizeIndex": "number",
+  "kSpaceUsedSizeIndex": "number",
+  "kTotalAvailableSize": "number",
+  "kTotalGlobalHandlesSizeIndex": "number",
+  "kTotalHeapSizeExecutableIndex": "number",
+  "kTotalHeapSizeIndex": "number",
+  "kTotalPhysicalSizeIndex": "number",
+  "kUsedGlobalHandlesSizeIndex": "number",
+  "kUsedHeapSizeIndex": "number",
+  "setFlagsFromString": "function",
+  "setHeapSnapshotNearHeapLimit": "function",
+  "startCpuProfile": "function",
+  "stopCpuProfile": "function",
+  "updateHeapCodeStatisticsBuffer": "function",
+  "updateHeapSpaceStatisticsBuffer": "function",
+  "updateHeapStatisticsBuffer": "function"
+ },
+ "wasi": {
+  "WASI": {
+   "methods": [
+    "args_get",
+    "args_sizes_get",
+    "clock_res_get",
+    "clock_time_get",
+    "environ_get",
+    "environ_sizes_get",
+    "fd_advise",
+    "fd_allocate",
+    "fd_close",
+    "fd_datasync",
+    "fd_fdstat_get",
+    "fd_fdstat_set_flags",
+    "fd_fdstat_set_rights",
+    "fd_filestat_get",
+    "fd_filestat_set_size",
+    "fd_filestat_set_times",
+    "fd_pread",
+    "fd_prestat_dir_name",
+    "fd_prestat_get",
+    "fd_pwrite",
+    "fd_read",
+    "fd_readdir",
+    "fd_renumber",
+    "fd_seek",
+    "fd_sync",
+    "fd_tell",
+    "fd_write",
+    "path_create_directory",
+    "path_filestat_get",
+    "path_filestat_set_times",
+    "path_link",
+    "path_open",
+    "path_readlink",
+    "path_remove_directory",
+    "path_rename",
+    "path_symlink",
+    "path_unlink_file",
+    "poll_oneoff",
+    "proc_exit",
+    "proc_raise",
+    "random_get",
+    "sched_yield",
+    "sock_accept",
+    "sock_recv",
+    "sock_send",
+    "sock_shutdown"
+   ]
+  }
+ },
+ "wasm_web_api": {
+  "setImplementation": "function"
+ },
+ "watchdog": {
+  "TraceSigintWatchdog": {
+   "methods": [
+    "start",
+    "stop"
+   ]
+  }
+ },
+ "webstorage": {
+  "Storage": {
+   "methods": [
+    "clear",
+    "getItem",
+    "key",
+    "length",
+    "removeItem",
+    "setItem"
+   ]
+  },
+  "kConstructorKey": "symbol"
+ },
+ "worker": {
+  "Worker": {
+   "methods": [
+    "cpuUsage",
+    "getHeapStatistics",
+    "getResourceLimits",
+    "hasRef",
+    "loopIdleTime",
+    "loopStartTime",
+    "ref",
+    "startCpuProfile",
+    "startHeapProfile",
+    "startThread",
+    "stopCpuProfile",
+    "stopHeapProfile",
+    "stopThread",
+    "takeHeapSnapshot",
+    "unref"
+   ]
+  },
+  "getEnvMessagePort": "function",
+  "isInternalThread": "boolean",
+  "isMainThread": "boolean",
+  "kCodeRangeSizeMb": "number",
+  "kMaxOldGenerationSizeMb": "number",
+  "kMaxYoungGenerationSizeMb": "number",
+  "kStackSizeMb": "number",
+  "kTotalResourceLimitCount": "number",
+  "ownsProcessState": "boolean",
+  "threadId": "number",
+  "threadName": "string"
+ },
+ "zlib": {
+  "BrotliDecoder": {
+   "methods": [
+    "close",
+    "init",
+    "params",
+    "reset",
+    "write",
+    "writeSync"
+   ]
+  },
+  "BrotliEncoder": {
+   "methods": [
+    "close",
+    "init",
+    "params",
+    "reset",
+    "write",
+    "writeSync"
+   ]
+  },
+  "ZLIB_VERSION": "string",
+  "Zlib": {
+   "methods": [
+    "close",
+    "init",
+    "params",
+    "reset",
+    "write",
+    "writeSync"
+   ]
+  },
+  "ZstdCompress": {
+   "methods": [
+    "close",
+    "init",
+    "params",
+    "reset",
+    "write",
+    "writeSync"
+   ]
+  },
+  "ZstdDecompress": {
+   "methods": [
+    "close",
+    "init",
+    "params",
+    "reset",
+    "write",
+    "writeSync"
+   ]
+  },
+  "crc32": "function"
+ }
+}

@@ -1,0 +1,14 @@
+error[E0597]: `short` does not live long enough
+  --> tests/compile_fail/closure_borrows.rs:9:51
+   |
+ 7 |         let short = String::from("gone before the function is");
+   |             ----- binding `short` declared here
+ 8 |         ctx.with(|ctx| {
+   |                  ----- value captured here
+ 9 |             let f = Function::new(ctx.clone(), || short.len()).unwrap();
+   |                                   -----------     ^^^^^ borrowed value does not live long enough
+   |                                   |
+   |                                   argument requires that `short` is borrowed for `'static`
+...
+12 |     }
+   |     - `short` dropped here while still borrowed

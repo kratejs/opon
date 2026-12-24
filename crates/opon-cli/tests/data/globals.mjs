@@ -1,0 +1,25 @@
+// Globals, compared with Node.
+const t = (n, f) => { try { console.log(n, f()); } catch (e) { console.log(n, 'threw', e.name, e.code ?? '', e.message); } };
+t('atob', () => atob(' aGk= ')); t('atob bad', () => atob('a')); t('btoa', () => btoa('hi\xff')); t('btoa bad', () => btoa('\u0100'));
+t('enc', () => new TextEncoder().encode('a€😀\ud800')); t('into', () => new TextEncoder().encodeInto('a€b', new Uint8Array(4)));
+t('dec', () => new TextDecoder().decode(new Uint8Array([0xef,0xbb,0xbf,0x61,0xff,0xe2,0x82]))); t('fatal', () => new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array([255])));
+t('latin1', () => new TextDecoder('latin1').decode(new Uint8Array([0x80,0xe9]))); t('16', () => new TextDecoder('utf-16').decode(new Uint8Array([0x61,0,0x3d,0xd8,0,0xde])));
+t('stream', () => { const d = new TextDecoder(); return d.decode(new Uint8Array([0xe2,0x82]), {stream:true}) + '|' + d.decode(new Uint8Array([0xac])); });
+const o = {d: new Date(5), r: /x/gi, m: new Map([[1, {a: 1}]]), s: new Set([1]), e: new RangeError('no', {cause: 2}), b: new Uint8Array([1,2]).buffer, n: 5n, a: [1,,3], u: undefined}; o.self = o;
+t('clone', () => { const c = structuredClone(o); return [c !== o, c.self === c, c.d, c.r, c.m, c.s, c.e.message, c.e instanceof RangeError, c.e.cause, c.b, c.n, c.a, 'u' in c]; });
+t('clone fn', () => structuredClone({f() {}})); t('clone sym', () => structuredClone(Symbol('x'))); t('clone class', () => structuredClone(new (class A { x = 1; get y() { return 2 } })));
+t('transfer', () => { const b = new ArrayBuffer(3); const c = structuredClone(b, {transfer: [b]}); return [b.byteLength, b.detached, c.byteLength]; }); t('clone weak', () => structuredClone(new WeakMap()));
+t('url', () => new URL('../x?y=1&z=a b#h', 'https://u:p@ex.com:8080/a/b/c')); t('url bad', () => new URL('nope')); t('canParse', () => [URL.canParse('a:b'), URL.canParse('x')]);
+t('setters', () => { const u = new URL('http://a.b/c'); u.port = '81'; u.pathname = 'é/?'; u.search = 'q=1'; u.hash = 'z'; u.host = 'n.o:80'; u.protocol = 'https'; u.searchParams.append('k', 'v w'); u.username = 'me@'; return u.href; });
+const p = new URLSearchParams('a=1&b=2&a=3&c=%F0%9F%98%80+x');
+t('params', () => [p, [...p.keys()], p.getAll('a'), p.has('a', '3'), p.size, String(p), Object.fromEntries(new URLSearchParams({x: 1}))]);
+t('params2', () => { p.set('a', 9); p.delete('b'); p.sort(); p.append('', '&='); return p.toString(); }); t('params bad', () => new URLSearchParams([['a']]));
+t('dom', () => { const e = new DOMException('m', 'AbortError'); return [e.code, e.name, String(e), e instanceof Error, Object.prototype.toString.call(e)]; });
+t('timer', () => { const h = setTimeout(() => {}, 1e5); const r = [typeof h.ref, h.hasRef(), h.unref().hasRef(), typeof +h, h[Symbol.toPrimitive]() === +h]; clearTimeout(+h); return r; });
+t('perf', () => [typeof performance.now(), performance.now() > 0, performance.timeOrigin > 1e12]); t('bad cb', () => queueMicrotask(1));
+console.table([{a: 1, b: 'x'}, {a: 2, c: true}]); console.table([[1, 2], [3, 4]]); console.table(new Map([['k', 1]])); console.table([1, 'z'], ['q']); console.table(5);
+console.group('G'); console.log('in\nside'); console.group(); console.info('deep'); console.groupEnd(); console.groupEnd(); console.log('out'); console.count(); console.count('x'); console.count(); console.countReset(); console.count();
+console.dir({a: {b: {c: {d: 1}}}}, {depth: 0}); console.log('%s|%s|%s|%s', {a: {b: 1}}, class Q {}, null, Symbol('s')); console.log('%d', '0x10', 'rest'); console.log('100%', 5); console.log('%i %f', 'x', 'y');
+class I { [Symbol.for('nodejs.util.inspect.custom')](d, o) { return `I<${d},${typeof o.stylize}>`; } } console.log(new I, [new I], {a: {b: new I}});
+const log = []; setImmediate(() => log.push('immediate')); setTimeout(() => log.push('t0'), 0); setTimeout((a, b) => log.push(a + b), 5, 1, 2); Promise.resolve().then(() => log.push('micro')); queueMicrotask(() => log.push('qm'));
+let n = 0; const iv = setInterval(() => { log.push('iv' + ++n); if (n === 2) clearInterval(iv); }, 10); setTimeout(() => console.log(log.filter(x => x !== 'immediate' && x !== 't0').join()), 80);

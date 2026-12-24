@@ -1,0 +1,15 @@
+[package]
+name = "opon-test262"
+description = "test262 conformance runner."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+libc = "0.2"
+
+# A binary that plays the engine for its own tests, so it brings its own main.
+[[test]]
+name = "worker"
+harness = false

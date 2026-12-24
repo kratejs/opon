@@ -1,0 +1,83 @@
+[package]
+name = "opon"
+description = "Embed the Opon JavaScript and TypeScript engine in Rust programs."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme = "README.md"
+
+[features]
+default = ["jit", "intl"]
+# Compile hot code to machine code.
+jit = ["dep:opon-jit"]
+# `Intl` and locale-sensitive methods, with the data of common locales. It
+# adds about 7 MB. Without it, `toLocaleString` and its like do what the
+# language alone asks for.
+intl = ["opon-vm/intl"]
+# Data for all locales of CLDR, not only the well covered ones.
+intl-full = ["intl", "opon-vm/intl-full"]
+# The JavaScript modules `std` and `os` of quickjs-ng. (Not Rust's `std`,
+# which this crate always needs.)
+std = ["dep:opon-std"]
+# Attribute and derive macros.
+macro = ["dep:opon-macro", "loader"]
+# Module loaders and resolvers.
+loader = ["dep:relative-path"]
+# Async runtime, and promises as futures.
+futures = ["dep:async-lock"]
+# Runtimes and contexts that can be sent to and shared between threads.
+parallel = []
+# Conversions for types of other crates.
+chrono = ["dep:chrono"]
+either = ["dep:either"]
+indexmap = ["dep:indexmap"]
+half = ["dep:half"]
+bytes = ["dep:bytes"]
+hashbrown = ["dep:hashbrown"]
+phf = ["dep:phf", "opon-macro?/phf"]
+serde = ["dep:serde"]
+full = ["macro", "loader", "chrono", "either", "indexmap", "half", "bytes", "hashbrown", "phf", "serde"]
+full-async = ["full", "futures"]
+# Run the tests that code is refused by the compiler.
+compile-tests = []
+
+[dependencies]
+libc = "0.2"
+opon-vm.workspace = true
+opon-bytecode.workspace = true
+opon-jit = { workspace = true, optional = true }
+opon-std = { workspace = true, optional = true }
+opon-macro = { path = "../opon-macro", optional = true }
+async-lock = { version = "3", optional = true }
+relative-path = { version = "2", optional = true }
+chrono = { version = "0.4", optional = true, default-features = false, features = ["std", "clock"] }
+either = { version = "1", optional = true }
+hashbrown = { version = "0.17", optional = true }
+indexmap = { version = "2", optional = true }
+half = { version = "2", optional = true }
+bytes = { version = "1", optional = true }
+phf = { version = "0.14", optional = true }
+serde = { version = "1", optional = true }
+
+[dev-dependencies]
+approx = "0.5"
+futures-rs = { package = "futures", version = "0.3" }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "time", "macros", "sync"] }
+trybuild = "1"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[[example]]
+name = "import_attributes"
+required-features = ["loader"]
+
+[[test]]
+name = "quickjs_api"
+required-features = ["futures", "loader"]
+
+[[test]]
+name = "std_modules"
+required-features = ["std"]

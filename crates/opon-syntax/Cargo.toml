@@ -1,0 +1,10 @@
+[package]
+name = "opon-syntax"
+description = "Lexer, AST, parser, early errors and TypeScript erasure."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+unicode-id-start = "1.5"

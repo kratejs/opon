@@ -1,0 +1,10 @@
+--- a/internal/util.js
++++ b/internal/util.js
+@@ -246,6 +246,5 @@
+   if (noTypeScript)
+     throw new ERR_NO_TYPESCRIPT();
+-  if (globalThis.WebAssembly === undefined)
+-    throw new ERR_WEBASSEMBLY_NOT_SUPPORTED('TypeScript');
++  // Opon: types are erased without WebAssembly.
+ }
+ 

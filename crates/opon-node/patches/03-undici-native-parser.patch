@@ -1,0 +1,219 @@
+--- a/internal/deps/undici/undici.js
++++ b/internal/deps/undici/undici.js
+@@ -7186,119 +7186,7 @@
+     var kSocketUsed = /* @__PURE__ */ Symbol("kSocketUsed");
+     var extractBody;
+-    function lazyllhttp() {
+-      const llhttpWasmData = process.env.JEST_WORKER_ID ? require_llhttp_wasm() : void 0;
+-      let mod;
+-      let useWasmSIMD = true;
+-      if (process.arch === "ppc64") {
+-        const [major, minor] = process.versions.node.split(".").map((n) => parseInt(n, 10));
+-        if (major < 24 || major === 24 && minor < 12) {
+-          useWasmSIMD = false;
+-        }
+-      }
+-      if (process.env.UNDICI_NO_WASM_SIMD === "1") {
+-        useWasmSIMD = false;
+-      } else if (process.env.UNDICI_NO_WASM_SIMD === "0") {
+-        useWasmSIMD = true;
+-      }
+-      if (useWasmSIMD) {
+-        try {
+-          mod = new WebAssembly.Module(require_llhttp_simd_wasm());
+-        } catch {
+-        }
+-      }
+-      if (!mod) {
+-        mod = new WebAssembly.Module(llhttpWasmData || require_llhttp_wasm());
+-      }
+-      return new WebAssembly.Instance(mod, {
+-        env: {
+-          /**
+-           * @param {number} p
+-           * @param {number} at
+-           * @param {number} len
+-           * @returns {number}
+-           */
+-          wasm_on_url: /* @__PURE__ */ __name((p, at, len) => {
+-            return 0;
+-          }, "wasm_on_url"),
+-          /**
+-           * @param {number} p
+-           * @param {number} at
+-           * @param {number} len
+-           * @returns {number}
+-           */
+-          wasm_on_status: /* @__PURE__ */ __name((p, at, len) => {
+-            assert(currentParser.ptr === p);
+-            const start = at - currentBufferPtr + currentBufferRef.byteOffset;
+-            return currentParser.onStatus(new FastBuffer(currentBufferRef.buffer, start, len));
+-          }, "wasm_on_status"),
+-          /**
+-           * @param {number} p
+-           * @returns {number}
+-           */
+-          wasm_on_message_begin: /* @__PURE__ */ __name((p) => {
+-            assert(currentParser.ptr === p);
+-            return currentParser.onMessageBegin();
+-          }, "wasm_on_message_begin"),
+-          /**
+-           * @param {number} p
+-           * @param {number} at
+-           * @param {number} len
+-           * @returns {number}
+-           */
+-          wasm_on_header_field: /* @__PURE__ */ __name((p, at, len) => {
+-            assert(currentParser.ptr === p);
+-            const start = at - currentBufferPtr + currentBufferRef.byteOffset;
+-            return currentParser.onHeaderField(new FastBuffer(currentBufferRef.buffer, start, len));
+-          }, "wasm_on_header_field"),
+-          /**
+-           * @param {number} p
+-           * @param {number} at
+-           * @param {number} len
+-           * @returns {number}
+-           */
+-          wasm_on_header_value: /* @__PURE__ */ __name((p, at, len) => {
+-            assert(currentParser.ptr === p);
+-            const start = at - currentBufferPtr + currentBufferRef.byteOffset;
+-            return currentParser.onHeaderValue(new FastBuffer(currentBufferRef.buffer, start, len));
+-          }, "wasm_on_header_value"),
+-          /**
+-           * @param {number} p
+-           * @param {number} statusCode
+-           * @param {0|1} upgrade
+-           * @param {0|1} shouldKeepAlive
+-           * @returns {number}
+-           */
+-          wasm_on_headers_complete: /* @__PURE__ */ __name((p, statusCode, upgrade, shouldKeepAlive) => {
+-            assert(currentParser.ptr === p);
+-            return currentParser.onHeadersComplete(statusCode, upgrade === 1, shouldKeepAlive === 1);
+-          }, "wasm_on_headers_complete"),
+-          /**
+-           * @param {number} p
+-           * @param {number} at
+-           * @param {number} len
+-           * @returns {number}
+-           */
+-          wasm_on_body: /* @__PURE__ */ __name((p, at, len) => {
+-            assert(currentParser.ptr === p);
+-            const start = at - currentBufferPtr + currentBufferRef.byteOffset;
+-            return currentParser.onBody(new FastBuffer(currentBufferRef.buffer, start, len));
+-          }, "wasm_on_body"),
+-          /**
+-           * @param {number} p
+-           * @returns {number}
+-           */
+-          wasm_on_message_complete: /* @__PURE__ */ __name((p) => {
+-            assert(currentParser.ptr === p);
+-            return currentParser.onMessageComplete();
+-          }, "wasm_on_message_complete")
+-        }
+-      });
+-    }
+-    __name(lazyllhttp, "lazyllhttp");
+-    var llhttpInstance = null;
++    // Opon: the parser is native.
++    var { ResponseParser } = internalBinding("http_parser");
+     var currentParser = null;
+-    var currentBufferRef = null;
+-    var currentBufferSize = 0;
+-    var currentBufferPtr = null;
+     var USE_NATIVE_TIMER = 0;
+     var USE_FAST_TIMER = 1;
+@@ -7315,7 +7203,6 @@
+          * @param {*} llhttp
+          */
+-      constructor(client, socket, { exports: exports3 }) {
+-        this.llhttp = exports3;
+-        this.ptr = this.llhttp.llhttp_alloc(constants.TYPE.RESPONSE);
++      constructor(client, socket) {
++        this.ptr = new ResponseParser();
+         this.client = client;
+         this.socket = socket;
+@@ -7367,5 +7254,4 @@
+         assert(this.ptr != null);
+         assert(currentParser === null);
+-        this.llhttp.llhttp_resume(this.ptr);
+         assert(this.timeoutType === TIMEOUT_BODY);
+         if (this.timeout) {
+@@ -7394,25 +7280,15 @@
+         assert(this.ptr != null);
+         assert(!this.paused);
+-        const { socket, llhttp } = this;
+-        if (chunk.length > currentBufferSize) {
+-          if (currentBufferPtr) {
+-            llhttp.free(currentBufferPtr);
+-          }
+-          currentBufferSize = Math.ceil(chunk.length / 4096) * 4096;
+-          currentBufferPtr = llhttp.malloc(currentBufferSize);
+-        }
+-        new Uint8Array(llhttp.memory.buffer, currentBufferPtr, currentBufferSize).set(chunk);
++        const { socket } = this;
+         try {
+           let ret;
+           try {
+-            currentBufferRef = chunk;
+             currentParser = this;
+-            ret = llhttp.llhttp_execute(this.ptr, currentBufferPtr, chunk.length);
++            ret = this.ptr.execute(this, chunk);
+           } finally {
+             currentParser = null;
+-            currentBufferRef = null;
+           }
+           if (ret !== constants.ERROR.OK) {
+-            const data = chunk.subarray(llhttp.llhttp_get_error_pos(this.ptr) - currentBufferPtr);
++            const data = chunk.subarray(this.ptr.position());
+             if (ret === constants.ERROR.PAUSED_UPGRADE) {
+               this.onUpgrade(data);
+@@ -7432,9 +7308,8 @@
+         assert(this.ptr != null);
+         assert(!this.paused);
+-        const { llhttp } = this;
+         let ret;
+         try {
+           currentParser = this;
+-          ret = llhttp.llhttp_finish(this.ptr);
++          ret = this.ptr.finish(this);
+         } finally {
+           currentParser = null;
+@@ -7450,14 +7325,10 @@
+       }
+       createError(ret, data) {
+-        const { llhttp, contentLength, bytesRead } = this;
++        const { contentLength, bytesRead } = this;
+         if (contentLength && bytesRead !== parseInt(contentLength, 10)) {
+           return new ResponseContentLengthMismatchError();
+         }
+-        const ptr = llhttp.llhttp_get_error_reason(this.ptr);
+-        let message = "";
+-        if (ptr) {
+-          const len = new Uint8Array(llhttp.memory.buffer, ptr).indexOf(0);
+-          message = "Response does not match the HTTP/1.1 protocol (" + Buffer.from(llhttp.memory.buffer, ptr, len).toString() + ")";
+-        }
++        const reason = this.ptr.reason();
++        const message = reason && "Response does not match the HTTP/1.1 protocol (" + reason + ")";
+         return new HTTPParserError(message, constants.ERROR[ret], data);
+       }
+@@ -7465,5 +7336,4 @@
+         assert(currentParser === null);
+         assert(this.ptr != null);
+-        this.llhttp.llhttp_free(this.ptr);
+         this.ptr = null;
+         this.timeout && timers.clearTimeout(this.timeout);
+@@ -7775,7 +7645,4 @@
+     function connectH1(client, socket) {
+       client[kSocket] = socket;
+-      if (!llhttpInstance) {
+-        llhttpInstance = lazyllhttp();
+-      }
+       if (socket.errored) {
+         throw socket.errored;
+@@ -7791,5 +7658,5 @@
+       socket[kIdleSocketValidationTimeout] = null;
+       socket[kSocketUsed] = false;
+-      socket[kParser] = new Parser(client, socket, llhttpInstance);
++      socket[kParser] = new Parser(client, socket);
+       util.addListener(socket, "error", onHttpSocketError);
+       util.addListener(socket, "readable", onHttpSocketReadable);

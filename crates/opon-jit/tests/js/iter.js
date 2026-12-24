@@ -1,0 +1,22 @@
+function t(name, f) { let r; try { r = f(); } catch (e) { r = "threw " + e; } print(name + ": " + r); }
+t("sum", () => { const a = [1, 2, 3.5, 4]; let s = 0; for (let k = 0; k < 60; k++) for (const x of a) s += x; return s; });
+t("grow", () => { let s = 0; for (let k = 0; k < 40; k++) { const a = [1, 2]; for (const x of a) { s += x; if (a.length < 6) a.push(x + 1); } } return s; });
+t("shrink", () => { let s = 0; for (let k = 0; k < 40; k++) { const a = [1, 2, 3, 4]; for (const x of a) { s += x; if (x === 2) a.length = 2; } } return s; });
+t("holes", () => { let s = ""; for (let k = 0; k < 40; k++) { s = ""; for (const x of [1, , 3]) s += x + ","; } return s; });
+t("protohole", () => { let s = ""; for (let k = 0; k < 40; k++) { s = ""; if (k === 30) Array.prototype[1] = "P"; for (const x of [1, , 3]) s += x + ","; } delete Array.prototype[1]; return s; });
+t("break", () => { let s = 0; for (let k = 0; k < 50; k++) for (const x of [1, 2, 3, 4]) { if (x === 3) break; s += x; } return s; });
+t("ret", () => { const f = a => { for (const x of a) if (x > 2) return x; return -1; }; let s = 0; for (let k = 0; k < 50; k++) s += f([1, 2, 3]) + f([1]); return s; });
+t("throwbody", () => { let s = 0; for (let k = 0; k < 50; k++) try { for (const x of [1, 2, 3]) { if (x === 2 && k % 5 === 0) throw x; s += x; } } catch (e) { s += 100; } return s; });
+t("gen", () => { function* g(n) { try { for (let i = 0; i < n; i++) yield i; } finally { c++; } } let c = 0, s = 0; for (let k = 0; k < 50; k++) for (const x of g(5)) { if (x === 3 && k & 1) break; s += x; } return s + "," + c; });
+t("map", () => { const m = new Map([[1, 2], [3, 4]]); let s = 0; for (let k = 0; k < 50; k++) { for (const [a, b] of m) s += a * b; for (const v of m.values()) s += v; } return s; });
+t("set", () => { const m = new Set([1, 2, 3]); let s = 0; for (let k = 0; k < 50; k++) for (const v of m) { s += v; if (v === 2) m.delete(1); } return s; });
+t("string", () => { let s = 0; for (let k = 0; k < 50; k++) for (const c of "h\u00e9\ud83d\ude00x") s += c.length; return s; });
+t("mixed", () => { const src = [[1, 2], new Set([3]), "ab", new Uint8Array([4, 5]), [9]]; let s = ""; for (let k = 0; k < 60; k++) for (const x of src[k < 30 ? 0 : k % 5]) s += x; return s; });
+t("custom", () => { let closed = 0; const it = { [Symbol.iterator]() { let i = 0; return { next() { return { value: i, done: i++ > 3 }; }, return() { closed++; return {}; } }; } }; let s = 0; for (let k = 0; k < 40; k++) for (const x of it) { s += x; if (x === 2 && k & 1) break; } return s + "," + closed; });
+t("destruct", () => { let s = 0; for (let k = 0; k < 60; k++) { const [a, b = 5, ...r] = k & 1 ? [k, 2, 3, 4] : [k]; s += a + b + r.length; const { x, y: { z } } = { x: 1, y: { z: k } }; s += x + z; } return s; });
+t("forin", () => { const o = { a: 1, b: 2, 5: 3 }; let s = ""; for (let k = 0; k < 50; k++) { s = ""; for (const p in o) { s += p + o[p]; } } return s; });
+t("forindel", () => { let s = ""; for (let k = 0; k < 50; k++) { const o = { a: 1, b: 2, c: 3 }; s = ""; for (const p in o) { s += p; delete o.b; } } return s; });
+t("nested", () => { let s = 0; const a = [[1, 2], [3], [], [4, 5, 6]]; for (let k = 0; k < 40; k++) for (const r of a) for (const x of r) s += x; return s; });
+t("closures", () => { const fs = []; for (const x of [1, 2, 3]) fs.push(() => x); let s = 0; for (let k = 0; k < 60; k++) s += fs[k % 3](); return s; });
+t("patched", () => { let s = 0; const orig = Array.prototype[Symbol.iterator]; for (let k = 0; k < 60; k++) { if (k === 40) Array.prototype[Symbol.iterator] = function () { let i = 0; const a = this; return { next: () => ({ value: a[i] * 10, done: i++ >= a.length }) }; }; for (const x of [1, 2]) s += x; } Array.prototype[Symbol.iterator] = orig; return s; });
+t("gcshapes", () => { class N { constructor(a, b) { this.a = a; this.b = b; this.c = 1; } } let s = 0, keep = []; for (let k = 0; k < 3000; k++) { const n = new N(k, {}); s += n.a + n.c; if (k % 500 === 0) keep = [n]; } return s; });

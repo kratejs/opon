@@ -1,0 +1,20 @@
+// Async functions, async generators and promises: what they give, and in which order everything runs.
+const log = []; const say = (...a) => { log.push(a.map(x => x instanceof Error ? x.constructor.name + ':' + x.message : typeof x === 'object' && x ? JSON.stringify(x) : String(x)).join('')); };
+const id = async x => x, none = async () => { }, thrower = async x => { if (x & 1) throw x; return x; }, nested = async n => n ? 1 + await nested(n - 1) : 0, late = v => new Promise(r => r(v)), fail = v => new Promise((_, r) => r(v));
+class Res { constructor(v) { this.v = v; } then(f) { say('then', this.v); f(this.v + 1); } } class Sub extends Promise { }
+async function loop(n, name) { let s = 0; for (let i = 0; i < n; i++) { s += await i; if (i % 3 === 0) s += await id(i); if (i % 5 === 1) say(name, i, ':', s); } return s; }
+async function kinds() { const out = []; for (const v of [1, 'x', null, undefined, true, 2n, Symbol.iterator, {}, id(5), late(6), new Res(7), Sub.resolve(8), [9]]) out.push(await v); return out.map(v => typeof v === 'symbol' ? 'sym' : typeof v === 'bigint' ? 'big' : v === undefined ? 'und' : JSON.stringify(v)).join(); }
+async function tries(n) { let s = ''; for (let i = 0; i < n; i++) { try { s += await thrower(i); if (i === 4) throw new Error('four'); if (i === 6) return s + 'early'; } catch (e) { s += '!' + (e.message ?? e); } finally { s += await '.'; } } return s; }
+async function* agen(n) { try { for (let i = 0; i < n; i++) { const got = yield i; if (got) say('got ', got); if (i === 2) yield* [10, late(11)]; } } finally { say('closed'); await 0; } return 'end'; }
+async function consume() { const r = []; for await (const v of agen(4)) r.push(v); for await (const v of agen(9)) if (v === 10) break; else r.push(v); for await (const v of [1, late(2), id(3)]) r.push(v); const g = agen(3); const q = [g.next('a'), g.next('b'), g.next('c'), g.return('r'), g.next()]; for (const p of q) { const { value, done } = await p; r.push(String(value) + done); } return r.join(); }
+async function awaitsInArgs(a, b = await_free(a)) { return [await a, await b, (await id(a)) + (await b), `${await a}-${await late(b)}`].join(); } function await_free(x) { return x * 2; }
+const obj = { async m(x) { return this.k + await x; }, k: 100, async *g() { yield this.k; } }; class C { static async s(x) { return new.target === undefined ? await x : 0; } #p = 1; async priv() { await null; return this.#p++; } }
+async function all(round) {
+  say('start ', round); const a = loop(12, 'A'), b = loop(7, 'B'); say('called'); Promise.resolve().then(() => say('t1')).then(() => say('t2')).finally(() => say('t3'));
+  queue(() => say('micro')); say(await a, ' ', await b); say(await kinds()); say(await tries(3), ' ', await tries(5), ' ', await tries(9)); say(await nested(20)); say(await consume()); say(await awaitsInArgs(3));
+  const c = new C; say(await obj.m(5), await C.s(6), await c.priv(), await c.priv()); for await (const v of obj.g()) say(v);
+  say((await Promise.all([1, id(2), late(3), new Res(4)])).join(), (await Promise.allSettled([thrower(1), thrower(2)])).map(r => r.status).join(), await Promise.race([late(1), late(2)]), await Promise.any([fail(1), late(9)]));
+  for (const f of [() => fail(new RangeError('r')), () => Promise.any([fail(1)]), async () => { await none(); null.x; }, () => id(fail('id')), async () => { for await (const x of [fail('in')]); }]) try { await f(); say('no'); } catch (e) { say('caught ', e?.constructor === String || typeof e !== 'object' ? e : e.constructor.name); }
+}
+function queue(f) { Promise.resolve().then(f); }
+(async () => { let last; for (let round = 0; round < 25; round++) { log.length = 0; await all(0); const t = log.join('\n'); if (t !== last) print(round + '\n' + (last = t)); } let s = 0; for (let i = 0; i < 3000; i++) { s += await id(i) + await i; if (i % 100 === 0) try { await thrower(1); } catch (e) { s += e; } } print(s); const many = Array.from({ length: 50 }, (_, k) => (async () => { let t = 0; for (let i = 0; i < 40; i++) t += await (i % 3 ? i : id(k)); return t; })()); print((await Promise.all(many)).join()); })();

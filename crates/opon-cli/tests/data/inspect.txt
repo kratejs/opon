@@ -1,0 +1,66 @@
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
+  b: 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy',
+  c: 12345678901234
+}
+{
+  a: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
+  b: 'yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy'
+}
+ArrayBuffer { [Uint8Contents]: <00 00 00 00>, [byteLength]: 4 } DataView {
+  [byteLength]: 2,
+  [byteOffset]: 0,
+  [buffer]: ArrayBuffer { [Uint8Contents]: <00 00>, [byteLength]: 2 }
+} SharedArrayBuffer { [Uint8Contents]: <00 00>, [byteLength]: 2 }
+[Map Entries] { [ 1, { a: 2 } ] } [Map Iterator] { 1 } [Set Iterator] { 5 } Object [Array Iterator] {}
+WeakRef {} WeakMap { <items unknown> } WeakSet { <items unknown> } Promise { <pending> } Promise { 4 }
+[class A] { s: 1 } [class B extends A] B { x: 1 } [Function (anonymous)] [Function (anonymous)] [AsyncFunction (anonymous)] [GeneratorFunction: g] [Function: f] { q: 1 }
+[Object: null prototype] {} {} A {} Object <[Object: null prototype] {}> {}
+[ <1 empty item>, 1, <2 empty items>, 2 ] [ 1, 2, k: 3 ] [ undefined, null ] [Arguments] { '0': 1, '1': 2 }
+<ref *1> { n: { n: { n: [Object] } }, self: [Circular *1] }
+boom 1 [Number: 3] [String: 'abc'] [Symbol: Symbol(q)] [BigInt: 1n] 1970-01-01T00:00:00.000Z Invalid Date /a/g
+[Object: null prototype] {
+  a: [Getter],
+  b: [Setter],
+  c: [Getter/Setter],
+  'a-b': 2,
+  Symbol(s): 1
+}
+[
+   0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11,
+  12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+  24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,
+  36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
+  48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
+  60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+  72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
+  84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95,
+  96, 97, 98, 99,
+  ... 20 more items
+]
+[
+  'aaa',   'bb',
+  'c',     'dddd',
+  'eeeee', 'f',
+  'g',     'hhh'
+]
+a 1.5 1 2.5 {"a":1} [ 1, [length]: 1 ] { b: 2 } %  x extra { z: 1 }
+it's [ "it's", `a"b'c`, 'a\nb', '\x1B😀\ud800' ]
+{ a: 1 } [Function: f]
+{
+  a: 'line1\n' +
+    'line2line1\n' +
+    'line2line1\n' +
+    'line2line1\n' +
+    'line2line1\n' +
+    'line2line1\n' +
+    'line2line1\n' +
+    'line2line1\n' +
+    'line2line1\n' +
+    'line2line1\n' +
+    'line2line1\n' +
+    'line2line1\n' +
+    'line2'
+}
+-0 [ -0 ] 1e+21 5n [ 5n ] Symbol(a) [Function: structuredClone] Object [Math] {} Object [JSON] {}
+Map(1) { 'a' => { b: [ 1, 2, [Object] ] } } Set(2) { 'a', [ 1 ] } Uint8Array(3) [ 0, 0, 0 ] Float64Array(2) [ 1.5, 2 ] Foo(1) [Map] { 1 => 2 }

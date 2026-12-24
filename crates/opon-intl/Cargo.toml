@@ -1,0 +1,23 @@
+[package]
+name = "opon-intl"
+description = "Locale data and formatting for ECMAScript's Intl."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+# Every locale CLDR has, instead of those with "modern" coverage.
+full-locales = []
+# Dictionaries to find words in Chinese, Japanese, Thai, Lao, Khmer and
+# Burmese, which are written without spaces.
+dictionaries = []
+
+[dependencies]
+opon-num.workspace = true
+opon-temporal.workspace = true
+
+# 2.3 passes the same tests, and an embedder may be tied to it.
+icu_collator = { version = ">=2.3, <3", features = ["latin1"] }
+icu_segmenter = { version = ">=2.3, <3", default-features = false, features = ["compiled_data"] }
+icu_locale_core = ">=2.3, <3"

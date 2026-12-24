@@ -1,0 +1,32 @@
+// Small programs for the optimizing tier: each part prints something that a wrong guess changes.
+function t(name, f) { let r; try { r = f(); } catch (e) { r = "threw " + e; } print(name + ": " + r); }
+t("overflow", () => { let s = 0; for (let i = 0; i < 3000; i++) s += i * 1000003; return s; });
+t("wrap", () => { let s = 7; for (let i = 0; i < 3000; i++) s = (s * 31 + i) | 0; return s; });
+t("negzero", () => { let c = 0; for (let i = -1500; i < 1500; i++) { const z = i * 0; if (1 / z === -Infinity) c++; } return c; });
+t("mod", () => { let s = 0; for (let i = -2000; i < 2000; i++) s += i % 7 + (Object.is(i % 5, -0) ? 1 : 0); return s; });
+t("div", () => { let s = 0; for (let i = 1; i < 3000; i++) s += (i * 4) / 2 + i / 3; return s; });
+t("ushr", () => { let s = 0; for (let i = -2000; i < 2000; i++) s += (i >>> 0) % 1000 + (i >>> 28); return s; });
+t("nan", () => { let c = 0; for (let i = 0; i < 3000; i++) { const x = i % 3 ? i : NaN; if (x < 5) c++; if (!(x >= 5)) c += 2; if (x !== x) c += 100; } return c; });
+t("types", () => { const v = [1, 2.5, "3", null, undefined, true, { valueOf() { return 7; } }]; let s = 0; for (let i = 0; i < 4000; i++) { const x = v[i < 3000 ? i % 2 : i % 7]; s += x * 2; if (s !== s) s = 1; } return s; });
+t("holes", () => { const a = [1, , 3]; let c = 0; for (let i = 0; i < 4000; i++) if (a[i % 5] === undefined) c++; return c; });
+t("grow", () => { const a = []; for (let i = 0; i < 5000; i++) a[i] = i ^ 5; let s = 0; for (let i = 0; i < a.length; i++) s += a[i]; return s + a.length; });
+t("shapes", () => { const o = [{ x: 1 }, { y: 1, x: 2 }, { z: 0, y: 1, x: 3 }]; let s = 0; for (let i = 0; i < 6000; i++) s += o[i < 3000 ? 0 : i % 3].x; return s; });
+t("proto", () => { function A() {} A.prototype.v = 1; const a = new A(); let s = 0; for (let i = 0; i < 6000; i++) { s += a.v; if (i === 4000) A.prototype.v = 10; if (i === 5000) a.v = 100; } return s; });
+t("getter", () => { let n = 0; const o = { get g() { return n++; } }; let s = 0; for (let i = 0; i < 4000; i++) s += o.g; return s + n; });
+t("closure", () => { const fs = []; for (let i = 0; i < 5; i++) fs.push(x => x + i); let s = 0; for (let i = 0; i < 5000; i++) s += fs[i % 5](i); return s; });
+t("inline", () => { const add = (a, b) => a + b; let s = ""; for (let i = 0; i < 3000; i++) { const r = add(i, i > 2990 ? "x" : 1); if (typeof r === "string") s += r; } return s; });
+t("throwinline", () => { function g(o) { return o.p.q; } let c = 0; for (let i = 0; i < 4000; i++) { try { c += g(i % 1000 === 999 ? {} : { p: { q: 1 } }); } catch (e) { c += e.message.length * 1000; } } return c; });
+t("stack", () => { function boom(n) { if (n > 3000) throw new Error("deep"); return n; } function mid(n) { return boom(n) + 1; } let s = 0; try { for (let i = 0; ; i++) s += mid(i); } catch (e) { return s + e.stack.split("\n").slice(0, 3).map(l => l.trim().split(" ")[1]).join(); } });
+t("construct", () => { class P { constructor(x) { this.x = x; this.y = x * 2; } sum() { return this.x + this.y; } } let s = 0; for (let i = 0; i < 5000; i++) s += new P(i).sum(); return s; });
+t("ctorret", () => { function F(i) { this.a = i; if (i % 3 === 0) return { a: -1 }; if (i % 3 === 1) return 5; } let s = 0; for (let i = 0; i < 5000; i++) s += new F(i).a; return s; });
+t("switch", () => { let s = 0; for (let i = 0; i < 5000; i++) switch (i % 6) { case 0: s += 1; break; case 1: s += 10; case 2: s += 100; break; case 5: s += 1000; break; default: s += 7; } return s; });
+t("nested", () => { let c = 0; for (let i = 0; i < 80; i++) { outer: for (let j = 0; j < 80; j++) { for (let k = 0; k < 10; k++) { if (k === 7 && j % 2) continue outer; if (i === 70 && j > 40) break outer; c += k; } } } return c; });
+t("math", () => { let s = 0; for (let i = -1000; i < 2000; i++) s += Math.floor(i / 3) + Math.max(i, 5) - Math.min(i, -3.5) + Math.abs(i) + Math.sqrt(i * i) + Math.imul(i, 77777) % 13; return s; });
+t("minmax0", () => { let c = 0; for (let i = 0; i < 3000; i++) { if (Object.is(Math.max(-0, i % 2 ? 0 : -0), -0)) c++; if (Object.is(Math.min(0, i % 2 ? -0 : 0), -0)) c += 10; if (Math.max(NaN, i) !== Math.max(NaN, i)) c += 100; if (Math.min(i, NaN) !== Math.min(i, NaN)) c += 100; } return c; });
+t("strings", () => { let s = "", h = 0; for (let i = 0; i < 4000; i++) s += String.fromCharCode(97 + i % 26); for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i) + (s[i] === "c" ? 1 : 0)) | 0; return h + s.length; });
+t("typed", () => { const a = new Uint8Array(100), f = new Float64Array(100), u = new Uint32Array(4), c = new Uint8ClampedArray(4); let s = 0; for (let i = 0; i < 5000; i++) { a[i % 100] = i * 3; f[i % 100] += a[i % 100] / 2; u[i & 3] = -i; c[i & 3] = i - 100; s += f[i % 100] + u[i & 3] % 10 + c[i & 3]; } return s; });
+t("scopes", () => { let n = 0; const inc = () => { n++; }; for (let i = 0; i < 4000; i++) { inc(); if (n % 1000 === 0) n += 5; } return n; });
+t("args", () => { function f(a, b, c) { return a + (b === undefined ? 1 : b) + arguments.length + (c || 0); } let s = 0; for (let i = 0; i < 3000; i++) s += f(i) + f(i, 2) + f(i, 2, 3, 4); return s; });
+t("fib", () => { const fib = n => n < 2 ? n : fib(n - 1) + fib(n - 2); return fib(18); });
+t("push", () => { const a = []; let s = 0; for (let i = 0; i < 4000; i++) { s += a.push(i); if (i % 3 === 0) s += a.pop(); } return s + a.length; });
+t("intindex", () => { const a = [5, 6, 7]; let s = 0; for (let i = 0; i < 4000; i++) { const d = (i % 6) / 2; s += a[d] || 0; } return s; });

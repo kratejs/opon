@@ -1,0 +1,12 @@
+[package]
+name = "opon-num"
+description = "Number/string conversion, BigInt arithmetic and date algorithms."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+# Shortest digits of a double, already in ECMAScript's layout. The fastest
+# published algorithm (Schubfach / xjb family), pure Rust, no dependencies.
+zmij_ecma = "1.0.23"

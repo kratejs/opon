@@ -1,0 +1,34 @@
+[package]
+name = "opon-node"
+description = "Node.js compatibility for the opon command."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[features]
+default = ["crypto"]
+# `node:crypto`, `node:tls` and all that needs them.
+crypto = ["opon-node-crypto/crypto", "dep:subtle", "dep:zeroize"]
+
+[dependencies]
+opon-vm.workspace = true
+opon-bytecode.workspace = true
+opon-num.workspace = true
+opon-regexp.workspace = true
+opon-syntax.workspace = true
+opon-std.workspace = true
+opon-node-crypto.workspace = true
+libc = "0.2"
+encoding_rs = "0.8"
+unicode-width = "0.2"
+miniz_oxide = "0.8"
+subtle = { version = "2.6.1", optional = true }
+zeroize = { version = "1.9.2", optional = true }
+
+[build-dependencies]
+opon-bytecode.workspace = true
+opon-syntax.workspace = true
+miniz_oxide = "0.8"
+

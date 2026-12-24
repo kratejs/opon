@@ -1,0 +1,28 @@
+error[E0277]: `Rc<i32>` cannot be sent between threads safely
+  --> tests/async_parallel_compile_fail/capture_rc.rs:12:24
+   |
+12 |           ctx.async_with(async move |_ctx| {
+   |  _____________----------_^
+   | |             |
+   | |             required by a bound introduced by this call
+13 | |             // you should not be able to move non send types into the closure.
+14 | |             assert_eq!(*var_c, 1);
+15 | |         })
+   | |_________^ `Rc<i32>` cannot be sent between threads safely
+   |
+   = help: within `{async closure@$DIR/tests/async_parallel_compile_fail/capture_rc.rs:12:24: 12:41}`, the trait `Send` is not implemented for `Rc<i32>`
+   = note: required because it appears within the type `(Rc<i32>,)`
+note: required because it's used within this closure
+  --> tests/async_parallel_compile_fail/capture_rc.rs:12:24
+   |
+12 |         ctx.async_with(async move |_ctx| {
+   |                        ^^^^^^^^^^^^^^^^^
+   = note: required for `{async closure@$DIR/tests/async_parallel_compile_fail/capture_rc.rs:12:24: 12:41}` to implement `ParallelSend`
+note: required by a bound in `AsyncContext::async_with`
+  --> src/context/async.rs
+   |
+   |     pub fn async_with<F, R>(&self, f: F) -> WithFuture<'_, F, R>
+   |            ---------- required by a bound in this associated function
+   |     where
+   |         F: for<'js> AsyncFnOnce(Ctx<'js>) -> R + ParallelSend,
+   |                                                  ^^^^^^^^^^^^ required by this bound in `AsyncContext::async_with`

@@ -1,0 +1,49 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+opon-syntax = { path = "crates/opon-syntax" }
+opon-regexp = { path = "crates/opon-regexp" }
+opon-num = { path = "crates/opon-num" }
+opon-machine = { path = "crates/opon-machine" }
+opon-temporal = { path = "crates/opon-temporal" }
+opon-intl = { path = "crates/opon-intl" }
+opon-bytecode = { path = "crates/opon-bytecode" }
+# `Intl` is a feature of the crates that people use.
+opon-vm = { path = "crates/opon-vm", default-features = false }
+opon-jit = { path = "crates/opon-jit" }
+opon-std = { path = "crates/opon-std" }
+opon-node = { path = "crates/opon-node", default-features = false }
+opon-node-crypto = { path = "crates/opon-node-crypto", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = "line-tables-only"
+
+# Fast enough to run test262, quick enough to rebuild while developing.
+[profile.dev-opt]
+inherits = "release"
+opt-level = 2
+lto = false
+codegen-units = 256
+incremental = true
+debug = "line-tables-only"
+debug-assertions = true
+overflow-checks = false
+
+# For measuring speed while developing: close to release, much faster to build.
+[profile.perf]
+inherits = "release"
+lto = "off"
+codegen-units = 16
+incremental = true

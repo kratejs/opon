@@ -1,0 +1,25 @@
+[package]
+name = "opon-vm"
+description = "Values, garbage collector, object model, interpreter and builtins."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = ["intl"]
+# `Intl` with its locale data, and what depends on it: `toLocaleString`, ...
+intl = ["dep:opon-intl", "opon-intl/dictionaries"]
+# Data for all locales of CLDR, not only those with "modern" coverage.
+intl-full = ["intl", "opon-intl/full-locales"]
+
+[dependencies]
+opon-syntax.workspace = true
+opon-bytecode.workspace = true
+opon-regexp.workspace = true
+opon-num.workspace = true
+opon-machine.workspace = true
+opon-temporal.workspace = true
+opon-intl = { workspace = true, optional = true }
+libc = "0.2"
+memchr = "2.8"

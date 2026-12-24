@@ -1,0 +1,29 @@
+[package]
+name = "opon-macro"
+description = "Attribute and derive macros of the opon crate."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+proc-macro = true
+
+[features]
+phf = ["dep:phf_shared", "dep:phf_generator"]
+
+[dependencies]
+convert_case = "0.12"
+indexmap = "2"
+phf_generator = { version = "0.14", optional = true }
+phf_shared = { version = "0.14", optional = true }
+proc-macro-crate = "3"
+proc-macro2 = "1"
+opon-bytecode.workspace = true
+opon-syntax.workspace = true
+quote = "1"
+syn = { version = "3", features = ["full", "fold", "extra-traits", "visit"] }
+
+[dev-dependencies]
+difference = "2"
+opon = { path = "../opon", features = ["macro", "futures", "phf"] }

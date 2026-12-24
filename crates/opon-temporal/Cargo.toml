@@ -1,0 +1,10 @@
+[package]
+name = "opon-temporal"
+description = "Calendars, durations and ISO 8601 text of ECMAScript's Temporal."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+opon-num.workspace = true

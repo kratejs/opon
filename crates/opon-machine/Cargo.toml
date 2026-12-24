@@ -1,0 +1,11 @@
+[package]
+name = "opon-machine"
+description = "The attribute of functions that machine code calls."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+proc-macro = true
+doctest = false
