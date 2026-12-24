@@ -34,13 +34,13 @@ fn now() -> i128 {
 /// The zone of the argument, or that of the system.
 fn zone(rt: &mut Runtime, args: &Args) -> Result<TimeZone> {
     if args.get(0).is_undefined() {
-        return Ok(TimeZone::Named(rt.time_zones.local()));
+        return Ok(TimeZone::Named(rt.time_zones.local_primary()));
     }
     rt.to_time_zone(args.get(0))
 }
 
 fn time_zone_id(rt: &mut Runtime, _: &Args) -> Result {
-    let zone = rt.time_zones.local();
+    let zone = rt.time_zones.local_primary();
     Ok(rt.string_value(zone.name()))
 }
 

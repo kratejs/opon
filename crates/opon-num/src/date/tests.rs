@@ -236,6 +236,7 @@ fn system_zones() {
     assert_eq!(zones.normalize("europe/LONDON"), Some("Europe/London"));
     assert_eq!(zones.canonicalize("Asia/Calcutta"), Some("Asia/Kolkata"));
     assert_eq!(zones.canonicalize("Etc/GMT"), Some("UTC"));
+    assert_eq!(zones.canonicalize("Iceland"), Some("Atlantic/Reykjavik"));
     assert_eq!(zones.canonicalize("Mars/Base"), None);
     assert!(zones.get("../../../etc/passwd").is_none());
     assert_eq!(zones.get("us/eastern").unwrap().name(), "US/Eastern");
@@ -252,6 +253,17 @@ fn system_zones() {
     assert_eq!(london.display_name(&p), "British Summer Time");
     // Local mean time before the railways.
     assert_eq!(london.period(-1 << 40).offset, -75);
+    // The local zone keeps the name it was given, and has a primary one.
+    for (name, primary) in [
+        ("Etc/UTC", "UTC"),
+        ("US/Pacific", "America/Los_Angeles"),
+        ("Europe/London", "Europe/London"),
+    ] {
+        let zone = zones.resolve_tz(name).unwrap();
+        zones.set_local(zone);
+        assert_eq!(zones.local().name(), name);
+        assert_eq!(zones.local_primary().name(), primary);
+    }
     let zone = zones.resolve_tz(":America/New_York").unwrap();
     zones.set_local(zone);
     assert_eq!(zones.local_offset(SPRING * 1000), -14_400_000);

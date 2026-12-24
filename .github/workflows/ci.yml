@@ -207,6 +207,13 @@ jobs:
           shared-key: test262
           save-if: ${{ matrix.tier.name == 'interpreter' && github.ref == 'refs/heads/main' }}
       - run: cargo build --locked --profile perf -p opon-cli -p opon-test262
+      # The time zones as IANA has them. Ubuntu changes them: `CET`, `EST` and
+      # others are zones there, and links in the tests.
+      - name: Time zones
+        run: |
+          python3 -m pip download --quiet --no-deps --only-binary :all: --dest tz tzdata==2026.6
+          unzip -q tz/tzdata-2026.6-*.whl -d tz
+          echo "TZDIR=$GITHUB_WORKSPACE/tz/tzdata/zoneinfo" >> "$GITHUB_ENV"
       # A few programs are slow when everything is compiled at once: if nothing
       # else went wrong, those get more time.
       - name: Run

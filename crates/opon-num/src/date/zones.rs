@@ -12,6 +12,22 @@ const ROOTS: [&str; 4] = [
     "/etc/zoneinfo",
 ];
 
+/// Old names whose links lead to another country, and the names that they have
+/// in their own: links stay in their country (ECMA-402, 6.5.1), which the files
+/// do not say. Debian's files have most of these, IANA's own do not.
+const STAY: [(&str, &str); 10] = [
+    ("Africa/Asmera", "Africa/Asmara"),
+    ("Africa/Timbuktu", "Africa/Bamako"),
+    ("America/Coral_Harbour", "America/Atikokan"),
+    ("America/Virgin", "America/St_Thomas"),
+    ("Antarctica/South_Pole", "Antarctica/McMurdo"),
+    ("Atlantic/Jan_Mayen", "Arctic/Longyearbyen"),
+    ("Iceland", "Atlantic/Reykjavik"),
+    ("Pacific/Ponape", "Pacific/Pohnpei"),
+    ("Pacific/Truk", "Pacific/Chuuk"),
+    ("Pacific/Yap", "Pacific/Chuuk"),
+];
+
 /// The time zone state of a runtime. Nothing is read before it is needed.
 #[derive(Default)]
 pub struct TimeZones {
@@ -92,10 +108,9 @@ impl Index {
             .map(|(name, target)| (name.as_str(), target.as_str()))
             .collect();
         let resolve = |name: &str| -> Box<str> {
-            // Links stay in their country, but the table does not say that
-            // this one's is Svalbard and Jan Mayen.
-            if name == "Atlantic/Jan_Mayen" && places.contains("Arctic/Longyearbyen") {
-                return "Arctic/Longyearbyen".into();
+            let stays = STAY.iter().find(|(old, _)| *old == name);
+            if let Some((_, new)) = stays.filter(|(_, new)| places.contains(new)) {
+                return (*new).into();
             }
             let mut name = name;
             // Bounded, in case of a cycle in a broken file.
@@ -253,6 +268,18 @@ impl TimeZones {
     /// The local zone: that of `$TZ`, else of the system, else UTC.
     pub fn local(&mut self) -> Arc<Zone> {
         self.local_state().zone.clone()
+    }
+
+    /// The local zone under its primary identifier, which is what `Intl` and
+    /// `Temporal` have to call it (ECMA-262, `SystemTimeZoneIdentifier`): many
+    /// servers are set to `Etc/UTC`, and that is `UTC`.
+    pub fn local_primary(&mut self) -> Arc<Zone> {
+        let local = self.local();
+        let primary = match self.canonicalize(local.name()) {
+            Some(primary) if primary != local.name() => primary.to_owned(),
+            _ => return local,
+        };
+        self.get(&primary).unwrap_or(local)
     }
 
     fn local_state(&mut self) -> &mut Local {

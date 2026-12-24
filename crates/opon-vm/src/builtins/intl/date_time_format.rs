@@ -364,8 +364,9 @@ fn create(
             zone
         }
         None if given_zone.is_undefined() => {
-            let zone = rt.time_zones.local();
-            (zone.name().to_owned(), TimeZone::Named(zone))
+            let name = rt.time_zones.local_primary().name().to_owned();
+            // `date_to_locale_string` looks for this very zone.
+            (name, TimeZone::Named(rt.time_zones.local()))
         }
         None => zone_option(rt, given_zone)?,
     };
