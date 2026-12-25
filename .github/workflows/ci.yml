@@ -77,7 +77,7 @@ jobs:
             {name: "Windows x64", runner: "windows-2025"},
             (select($more) |
               {name: "Windows ARM64", runner: "windows-11-arm"},
-              {name: "macOS ARM64", runner: "macos-15"},
+              {name: "macOS ARM64", runner: "macos-26"},
               {name: "macOS x64", runner: "macos-15-intel"})
           ]')
           printf '%s\n' "run=$run" "full=$full" "systems=$systems" | tee -a "$GITHUB_OUTPUT"

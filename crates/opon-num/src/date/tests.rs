@@ -368,12 +368,10 @@ fn built_in_zones_are_those_of_iana() {
         return;
     }
     let mut built_in = TimeZones::with_root("/nowhere");
-    // IANA's own files are the same for all time.
-    let start = if std::env::var_os("TZDIR").is_some() {
-        -1 << 33
-    } else {
-        0
-    };
+    // IANA's own files are the same for all time and in everything. Ubuntu's say
+    // of a few zones, such as Dublin's, that winter is the standard time.
+    let exact = std::env::var_os("TZDIR").is_some();
+    let start = if exact { -1 << 33 } else { 0 };
     let mut count = 0;
     for name in files.available().to_vec() {
         // Distributions differ in whether they are links.
@@ -386,8 +384,8 @@ fn built_in_zones_are_those_of_iana() {
         while at < 1 << 32 {
             let (a, b) = (file.period(at), ours.period(at));
             assert_eq!(
-                (a.offset, a.dst, file.abbreviation(&a)),
-                (b.offset, b.dst, ours.abbreviation(&b)),
+                (a.offset, a.dst && exact, file.abbreviation(&a)),
+                (b.offset, b.dst && exact, ours.abbreviation(&b)),
                 "{name} at {at}"
             );
             at = a.end.min(b.end);
