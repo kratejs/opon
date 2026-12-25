@@ -320,3 +320,93 @@ fn transitions_match_a_scan() {
         assert_eq!(back, scanned, "{name}");
     }
 }
+
+/// Without files, there are the zones in the program.
+#[test]
+fn zones_without_files() {
+    let mut zones = TimeZones::with_root("/nowhere");
+    let tokyo = zones.get("asia/tokyo").unwrap();
+    assert_eq!(tokyo.name(), "Asia/Tokyo");
+    let p = tokyo.period(SPRING);
+    assert_eq!((p.offset, tokyo.abbreviation(&p)), (32_400, "JST"));
+    assert_eq!(tokyo.display_name(&p), "Japan Standard Time");
+    // The rule for years to come, and local mean time.
+    let london = zones.get("Europe/London").unwrap();
+    assert!(london.period(4_118_126_400).dst && !london.period(4_102_444_800).dst);
+    assert_eq!(london.period(-1 << 40).offset, -75);
+
+    assert_eq!(zones.canonicalize("Asia/Calcutta"), Some("Asia/Kolkata"));
+    assert_eq!(zones.canonicalize("etc/gmt"), Some("UTC"));
+    assert_eq!(zones.canonicalize("Iceland"), Some("Atlantic/Reykjavik"));
+    assert_eq!(zones.normalize("us/eastern"), Some("US/Eastern"));
+    assert_eq!(zones.get("US/Eastern").unwrap().name(), "US/Eastern");
+    assert!(zones.get("Mars/Base").is_none() && zones.get("Factory").is_none());
+    let all: Vec<_> = zones.available().to_vec();
+    assert!(all.len() > 400 && all.is_sorted());
+    for name in &all {
+        assert_eq!(zones.get(name).unwrap().name(), &**name);
+        assert_eq!(zones.canonicalize(name), Some(&**name));
+    }
+    let new_york = zones.resolve_tz("America/New_York").unwrap();
+    zones.set_local(new_york);
+    assert_eq!(zones.local_offset(SPRING * 1000), -14_400_000);
+}
+
+/// The same as from the files, where they are of the same release. (Those of
+/// Debian have more about the time before 1970.)
+#[test]
+fn built_in_zones_are_those_of_iana() {
+    let mut files = TimeZones::new();
+    let root = std::env::var("TZDIR").unwrap_or("/usr/share/zoneinfo".into());
+    let text = std::fs::read_to_string(format!("{root}/tzdata.zi")).unwrap_or_default();
+    let version = text
+        .lines()
+        .next()
+        .and_then(|l| l.strip_prefix("# version "));
+    if version != Some(super::builtin::version()) {
+        eprintln!("not the same release: {version:?}");
+        return;
+    }
+    let mut built_in = TimeZones::with_root("/nowhere");
+    // IANA's own files are the same for all time.
+    let start = if std::env::var_os("TZDIR").is_some() {
+        -1 << 33
+    } else {
+        0
+    };
+    let mut count = 0;
+    for name in files.available().to_vec() {
+        // Distributions differ in whether they are links.
+        if ["CET", "EET", "MET", "WET", "EST", "MST", "HST"].contains(&&*name) {
+            continue;
+        }
+        let file = files.get(&name).unwrap();
+        let ours = built_in.get(&name).unwrap_or_else(|| panic!("{name}"));
+        let mut at = start;
+        while at < 1 << 32 {
+            let (a, b) = (file.period(at), ours.period(at));
+            assert_eq!(
+                (a.offset, a.dst, file.abbreviation(&a)),
+                (b.offset, b.dst, ours.abbreviation(&b)),
+                "{name} at {at}"
+            );
+            at = a.end.min(b.end);
+        }
+        count += 1;
+    }
+    assert!(count > 400, "{count}");
+}
+
+#[test]
+fn zones_of_windows() {
+    use super::builtin::of_windows;
+    let in_country = |c: &[u8; 2]| of_windows("W. Europe Standard Time", Some(*c));
+    assert_eq!(in_country(b"AT"), Some("Europe/Vienna"));
+    assert_eq!(in_country(b"DE"), Some("Europe/Berlin"));
+    assert_eq!(in_country(b"JP"), Some("Europe/Berlin"));
+    let anywhere = |key| of_windows(key, None);
+    assert_eq!(anywhere("Tokyo Standard Time"), Some("Asia/Tokyo"));
+    assert_eq!(anywhere("India Standard Time"), Some("Asia/Kolkata"));
+    assert_eq!(anywhere("UTC"), Some("UTC"));
+    assert_eq!(anywhere("Mars Standard Time"), None);
+}

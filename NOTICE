@@ -21,7 +21,8 @@ that contain them:
 - crates/opon/LICENSE-rquickjs, crates/opon-macro/LICENSE-rquickjs:
   rquickjs (MIT)
 - crates/opon-num/THIRD-PARTY.md:
-  fdlibm, Arm Optimized Routines (MIT), V8 (BSD-3-Clause)
+  fdlibm, Arm Optimized Routines (MIT), V8 (BSD-3-Clause), Unicode CLDR
+  (Unicode-3.0), IANA Time Zone Database (public domain)
 - crates/opon-intl/THIRD-PARTY.md:
   Unicode CLDR and ICU4X (Unicode-3.0)
 - crates/opon-regexp/THIRD-PARTY.md:

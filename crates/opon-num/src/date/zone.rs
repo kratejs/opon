@@ -240,7 +240,101 @@ fn be64(b: &[u8]) -> i64 {
     b.iter().take(8).fold(0u64, |v, &x| v << 8 | x as u64) as i64
 }
 
+/// Reads what `tools/zones.py` wrote.
+pub(super) struct Packed<'a>(pub &'a [u8]);
+
+impl<'a> Packed<'a> {
+    pub fn bytes(&mut self, len: usize) -> Option<&'a [u8]> {
+        let (bytes, rest) = self.0.split_at_checked(len)?;
+        self.0 = rest;
+        Some(bytes)
+    }
+    fn varint(&mut self) -> Option<u64> {
+        let mut n = 0;
+        for shift in (0..64).step_by(7) {
+            let byte = self.bytes(1)?[0];
+            n |= (byte as u64 & 127) << shift;
+            if byte < 128 {
+                return Some(n);
+            }
+        }
+        None
+    }
+    fn signed(&mut self) -> Option<i64> {
+        let n = self.varint()?;
+        Some((n >> 1) as i64 ^ -((n & 1) as i64))
+    }
+    pub fn number(&mut self) -> Option<usize> {
+        self.varint().map(|n| n as usize)
+    }
+    pub fn text(&mut self) -> Option<&'a str> {
+        let len = self.number()?;
+        std::str::from_utf8(self.bytes(len)?).ok()
+    }
+}
+
 impl Zone {
+    /// From the data in the program: see `builtin`.
+    pub(super) fn from_packed(name: &str, data: &[u8]) -> Option<Self> {
+        let mut p = Packed(data);
+        let mut zone = Self::fixed(name, 0, "");
+        zone.types.clear();
+        for _ in 0..p.number()? {
+            zone.types.push(Kind {
+                offset: p.signed()? as i32,
+                dst: p.bytes(1)?[0] != 0,
+                abbreviation: p.text()?.into(),
+            });
+        }
+        let rule = p.text()?;
+        let count = p.number()?;
+        let mut time = 0;
+        for i in 0..count {
+            time += match i {
+                0 => p.signed()?,
+                _ => {
+                    let n = p.varint()? as i64;
+                    if n % 2 == 0 { n / 2 * 60 } else { n / 2 }
+                }
+            };
+            zone.times.push(time);
+        }
+        let kinds = p.0;
+        let kind = |i: usize| match zone.types.len() {
+            ..=16 => Some(kinds.get(i / 2)? >> (i % 2 * 4) & 15),
+            _ => kinds.get(i).copied(),
+        };
+        let kinds = (0..count).map(|i| Some(kind(i)? as u16));
+        zone.kinds = kinds.collect::<Option<_>>()?;
+        zone.set_rule(rule.as_bytes())?;
+        Some(zone)
+    }
+
+    /// The rule for the time after the table. `None` if it is malformed.
+    fn set_rule(&mut self, text: &[u8]) -> Option<()> {
+        if text.is_empty() {
+            return Some(());
+        }
+        let (standard, rest) = parse_posix(text)?;
+        let standard = self.intern(standard);
+        if let Some((daylight, start, end)) = rest {
+            let daylight = self.intern(daylight);
+            self.rule = Some(Rule {
+                standard,
+                daylight,
+                start,
+                end,
+            });
+        }
+        Some(())
+    }
+
+    /// Whether it changes its clocks each year.
+    #[cfg_attr(not(windows), allow(dead_code))]
+    pub(super) fn has_rule(&self) -> bool {
+        self.rule.is_some()
+    }
+
     /// A zone that is `offset` seconds ahead of UTC for ever.
     pub fn fixed(name: &str, offset: i32, abbreviation: &str) -> Self {
         Self {
@@ -346,19 +440,7 @@ impl Zone {
         if width == 8 {
             let footer = data.get(at + size..)?.strip_prefix(b"\n")?;
             let end = footer.iter().position(|&c| c == b'\n')?;
-            if end > 0 {
-                let (standard, rest) = parse_posix(&footer[..end])?;
-                let standard = zone.intern(standard);
-                if let Some((daylight, start, end)) = rest {
-                    let daylight = zone.intern(daylight);
-                    zone.rule = Some(Rule {
-                        standard,
-                        daylight,
-                        start,
-                        end,
-                    });
-                }
-            }
+            zone.set_rule(&footer[..end])?;
         }
         Some(zone)
     }

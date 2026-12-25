@@ -1,10 +1,13 @@
 //! Date algorithms: the time-value arithmetic of ECMAScript `Date`, its text
 //! formats, and time zones.
 
+mod builtin;
 mod names;
 mod parse;
 #[cfg(test)]
 mod tests;
+#[cfg(windows)]
+mod windows;
 mod zone;
 mod zones;
 

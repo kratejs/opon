@@ -1,10 +1,17 @@
-//! The time zones of the system: finding, naming and caching them.
+//! The time zones of the system: finding, naming and caching them. Those in the
+//! program itself (`builtin`) stand in for what the system does not have: its
+//! own come first, as they may be newer.
 
+use super::builtin;
 use super::zone::{LocalOffsets, Period, Zone};
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+/// On Windows only `$TZDIR`: anybody could make such directories there.
+#[cfg(windows)]
+const ROOTS: [&str; 0] = [];
+#[cfg(not(windows))]
 const ROOTS: [&str; 4] = [
     "/usr/share/zoneinfo",
     "/usr/lib/zoneinfo",
@@ -31,7 +38,8 @@ const STAY: [(&str, &str); 10] = [
 /// The time zone state of a runtime. Nothing is read before it is needed.
 #[derive(Default)]
 pub struct TimeZones {
-    root: Option<PathBuf>,
+    /// None inside if there is none.
+    root: Option<Option<PathBuf>>,
     /// By lower-case name.
     loaded: HashMap<Box<str>, Arc<Zone>>,
     index: Option<Index>,
@@ -56,13 +64,12 @@ struct Index {
     primary: Vec<Box<str>>,
 }
 
-fn find_root() -> PathBuf {
+fn find_root() -> Option<PathBuf> {
     let from_env = std::env::var_os("TZDIR").map(PathBuf::from);
     from_env
         .into_iter()
         .chain(ROOTS.iter().map(PathBuf::from))
         .find(|p| p.is_dir())
-        .unwrap_or_else(|| ROOTS[0].into())
 }
 
 /// Whether a name may become part of a path: no way out of the directory.
@@ -139,6 +146,11 @@ impl Index {
         index.primary = index.names.values().map(|(_, p)| p.clone()).collect();
         index.primary.sort();
         index.primary.dedup();
+        if index.primary.len() < 100 {
+            // Not a set of zones, but a few files. Zones that are not here are
+            // looked for in the program.
+            index.primary.clear();
+        }
         index
     }
 }
@@ -197,38 +209,51 @@ impl TimeZones {
     /// Uses the compiled zone files below `root`.
     pub fn with_root(root: impl Into<PathBuf>) -> Self {
         Self {
-            root: Some(root.into()),
+            root: Some(Some(root.into())),
             ..Self::default()
         }
     }
 
-    fn root(&mut self) -> &Path {
-        self.root.get_or_insert_with(find_root)
+    fn root(&mut self) -> Option<&Path> {
+        self.root.get_or_insert_with(find_root).as_deref()
     }
 
-    fn index(&mut self) -> &Index {
+    fn index(&mut self) -> &mut Index {
         if self.index.is_none() {
-            self.index = Some(Index::new(self.root()));
+            self.index = Some(self.root().map(Index::new).unwrap_or_default());
         }
         self.index.get_or_insert_with(Index::default)
     }
 
     /// The primary identifiers of all zones, sorted.
     pub fn available(&mut self) -> &[Box<str>] {
-        &self.index().primary
+        let index = self.index();
+        if index.primary.is_empty() {
+            index.primary = builtin::all_primary().map(Box::from).collect();
+            index.primary.sort();
+            index.primary.dedup();
+        }
+        &index.primary
     }
 
     /// The identifier in its proper case, for any known name.
     pub fn normalize(&mut self, name: &str) -> Option<&str> {
-        let key = name.to_ascii_lowercase();
-        self.index().names.get(key.as_str()).map(|n| &*n.0)
+        self.names(name).map(|n| n.0)
     }
 
     /// The primary identifier a name stands for: `Asia/Calcutta` gives
     /// `Asia/Kolkata`, and every name of UTC gives `UTC`.
     pub fn canonicalize(&mut self, name: &str) -> Option<&str> {
+        self.names(name).map(|n| n.1)
+    }
+
+    /// The proper spelling of a name, and its primary identifier.
+    fn names(&mut self, name: &str) -> Option<(&str, &str)> {
         let key = name.to_ascii_lowercase();
-        self.index().names.get(key.as_str()).map(|n| &*n.1)
+        let found = self.index().names.get(key.as_str());
+        found
+            .map(|(proper, primary)| (&**proper, &**primary))
+            .or_else(|| builtin::names(&key))
     }
 
     /// The zone of an identifier, in any case.
@@ -247,8 +272,10 @@ impl TimeZones {
             let target = self.canonicalize(name)?.to_owned();
             if target == "UTC" {
                 Zone::fixed(&proper, 0, "UTC")
+            } else if let Some(zone) = self.load(&proper, &target) {
+                zone
             } else {
-                self.load(&proper, &target)?
+                builtin::zone(&key, &proper)?
             }
         };
         let zone = Arc::new(zone);
@@ -261,7 +288,7 @@ impl TimeZones {
         if !is_safe(file) {
             return None;
         }
-        let data = std::fs::read(self.root().join(file)).ok()?;
+        let data = std::fs::read(self.root()?.join(file)).ok()?;
         Zone::from_tzif(name, &data)
     }
 
@@ -321,6 +348,24 @@ impl TimeZones {
             .or_else(|| Zone::from_posix(tz, tz).map(Arc::new))
     }
 
+    #[cfg(windows)]
+    fn system_zone(&mut self) -> Option<Arc<Zone>> {
+        use super::windows::{System, system};
+        let minutes = match system()? {
+            System::Named(name) => return self.get(name),
+            System::Fixed(minutes) => minutes,
+        };
+        // An offset is an identifier too.
+        let sign = if minutes < 0 { '-' } else { '+' };
+        let (hours, rest) = (minutes.abs() / 60, minutes.abs() % 60);
+        let name = format!("{sign}{hours:02}:{rest:02}");
+        Some(Arc::new(match minutes {
+            0 => Zone::utc(),
+            _ => Zone::fixed(&name, minutes * 60, &name),
+        }))
+    }
+
+    #[cfg(not(windows))]
     fn system_zone(&mut self) -> Option<Arc<Zone>> {
         let path = Path::new("/etc/localtime");
         let linked = std::fs::canonicalize(path)
