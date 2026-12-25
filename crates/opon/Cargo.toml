@@ -81,3 +81,8 @@ required-features = ["futures", "loader"]
 [[test]]
 name = "std_modules"
 required-features = ["std"]
+
+# On the main thread, which the usual tests never run on.
+[[test]]
+name = "main_thread"
+harness = false
