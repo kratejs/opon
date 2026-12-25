@@ -126,6 +126,8 @@ jobs:
     env:
       # Processes at a time in opon-jit's `tiers`.
       JOBS: 3
+      # As in the debug builds of programs that embed Opon.
+      CARGO_PROFILE_DEV_OPT_OVERFLOW_CHECKS: true
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
@@ -160,6 +162,7 @@ jobs:
           if [ "$RUNNER_OS" != Windows ]; then
             echo "TEST262_DIR=$GITHUB_WORKSPACE/test262" >> "$GITHUB_ENV"
           fi
+          echo "CRATES=--locked --profile dev-opt $what" >> "$GITHUB_ENV"
           echo "TESTS=--locked --profile dev-opt $what --lib --tests" >> "$GITHUB_ENV"
       - name: Build
         id: build
@@ -168,6 +171,38 @@ jobs:
       - name: Test
         shell: bash
         run: cargo test $TESTS --no-fail-fast
+
+      # What Windows is set to, by its own names; elsewhere without the files of
+      # the system, as in small images.
+      - name: Time zones
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        shell: bash
+        run: |
+          check() { OPON_TEST_ZONE=$1 cargo test $CRATES --test time_zones; }
+          if [ "$RUNNER_OS" = Windows ]; then
+            export MSYS_NO_PATHCONV=1
+            tzutil /s "Tokyo Standard Time"
+            check Asia/Tokyo
+            tzutil /s "Eastern Standard Time"
+            check America/New_York
+            tzutil /s "India Standard Time"
+            check Asia/Kolkata
+            tzutil /s UTC
+            check UTC
+          else
+            mkdir no-zones
+            export TZDIR=$PWD/no-zones
+            TZ=Asia/Tokyo check Asia/Tokyo
+            TZ=US/Eastern check America/New_York
+          fi
+
+      # Another C library, which programs for Alpine are linked with.
+      - name: musl
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os == 'Linux' }}
+        run: |
+          target=$(uname -m)-unknown-linux-musl
+          rustup target add --toolchain "$RUST_VERSION" "$target"
+          cargo test --locked --profile dev-opt --target "$target" -p opon -p opon-vm --lib --test main_thread --test threads
 
       - name: A sample of test262
         if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os == 'Linux' }}
