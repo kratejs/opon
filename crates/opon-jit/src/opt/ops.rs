@@ -1543,7 +1543,7 @@ fn int_range(op: IntOp, x: (i32, i32), y: (i32, i32)) -> (i32, i32) {
             (
                 0,
                 (top.checked_next_power_of_two()
-                    .map_or(u32::MAX >> 1, |p| (p * 2).wrapping_sub(1))
+                    .map_or(u32::MAX >> 1, |p| p.wrapping_mul(2).wrapping_sub(1))
                     >> 1)
                     .max(top) as i32,
             )
