@@ -116,9 +116,7 @@ impl Runtime {
                 Ok(Value::UNDEFINED)
             }
             RuntimeFn::AddPrivateMethod => {
-                let mut data = self.class_data(args[0]);
-                data.methods
-                    .push((args[1], args[2], args[3].as_int() as u8));
+                self.add_private_method(args[0], args[1], args[2], args[3].as_int() as u8);
                 Ok(Value::UNDEFINED)
             }
             RuntimeFn::FieldInitializer => self.field_initializer(args[0], args[1]),
@@ -146,7 +144,21 @@ impl Runtime {
                 Ok(Value::UNDEFINED)
             }
             RuntimeFn::GlobalThis => Ok(self.realm.global_this),
-            RuntimeFn::ApplyDecorators => Ok(args[0]),
+            RuntimeFn::NewDecorations => Ok(self.new_decorations()),
+            RuntimeFn::AddDecorator => {
+                self.add_decorator(args);
+                Ok(Value::UNDEFINED)
+            }
+            RuntimeFn::AddDecorated => {
+                self.add_decorated(args)?;
+                Ok(Value::UNDEFINED)
+            }
+            RuntimeFn::ApplyDecorators => self.apply_decorators(args),
+            RuntimeFn::InitDecorated => self.init_decorated(args),
+            RuntimeFn::FinishDecorated => {
+                self.finish_decorated(args)?;
+                Ok(Value::UNDEFINED)
+            }
             RuntimeFn::DeclareGlobals => {
                 self.declare_globals(code, args[0])?;
                 Ok(Value::UNDEFINED)
@@ -323,6 +335,17 @@ impl Runtime {
         data
     }
 
+    pub(crate) fn add_private_method(&mut self, class: Value, key: Value, f: Value, kind: u8) {
+        self.class_data(class).methods.push((key, f, kind));
+    }
+
+    /// The getter and the setter of an `accessor` field.
+    pub(crate) fn auto_accessor_functions(&mut self, storage: Value) -> [Object; 2] {
+        let get = self.new_native_closure(auto_getter, 0, [storage, Value::UNDEFINED]);
+        let set = self.new_native_closure(auto_setter, 1, [storage, Value::UNDEFINED]);
+        [get, set]
+    }
+
     /// The private symbol under which constructors keep their `ClassData`.
     fn class_key(&self) -> PropertyKey {
         PropertyKey::symbol(self.symbols.class_data)
@@ -368,15 +391,13 @@ impl Runtime {
         let (target, key, storage) = (args[0], args[1], args[2]);
         let private = PropertyKey(key.0);
         let is_private = key.is_symbol() && private.is_private();
-        let get = self.new_native_closure(auto_getter, 0, [storage, Value::UNDEFINED]);
-        let set = self.new_native_closure(auto_setter, 1, [storage, Value::UNDEFINED]);
+        let [get, set] = self.auto_accessor_functions(storage);
         if is_private {
             for (f, kind) in [(get, method_flag::GETTER), (set, method_flag::SETTER)] {
                 if args[4].as_bool() {
                     self.define_private(target, key, f.into(), kind, std::ptr::null_mut())?;
                 } else {
-                    let mut data = self.class_data(args[3]);
-                    data.methods.push((key, f.into(), kind));
+                    self.add_private_method(args[3], key, f.into(), kind);
                 }
             }
             return Ok(Value::UNDEFINED);

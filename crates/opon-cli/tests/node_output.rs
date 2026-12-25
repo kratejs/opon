@@ -48,3 +48,14 @@ fn erased_types() {
         include_str!("data/types.txt"),
     );
 }
+
+/// Node has no decorators. The first part is what the translation of
+/// TypeScript 5.9 prints, the rest follows the proposal.
+#[test]
+fn decorators() {
+    same_as_node(
+        "main.mjs",
+        include_str!("../../opon-jit/tests/js/decorators.js"),
+        include_str!("data/decorators.txt"),
+    );
+}

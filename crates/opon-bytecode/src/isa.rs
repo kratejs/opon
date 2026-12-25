@@ -395,6 +395,25 @@ pub mod method_flag {
     pub const SET_NAME: u8 = 8;
 }
 
+/// What `AddDecorated` is told about an element: its kind, whether it is static,
+/// and its number.
+pub mod decorated {
+    pub const METHOD: i32 = 0;
+    pub const GETTER: i32 = 1;
+    pub const SETTER: i32 = 2;
+    pub const FIELD: i32 = 3;
+    pub const ACCESSOR: i32 = 4;
+    pub const CLASS: i32 = 5;
+    pub const KIND: i32 = 7;
+    pub const STATIC: i32 = 8;
+    pub const INDEX_SHIFT: u32 = 4;
+
+    /// Whose `addInitializer` functions.
+    pub const OF_INSTANCES: i32 = 0;
+    pub const OF_STATICS: i32 = 1;
+    pub const OF_CLASS: i32 = 2;
+}
+
 /// How a suspended function was resumed.
 pub mod resume {
     pub const NEXT: i32 = 0;
@@ -455,8 +474,21 @@ pub enum RuntimeFn {
     DisposeFailed,
     /// () → the realm's `this`
     GlobalThis,
-    /// (target, kind, name, decorators...) for decorators
+    /// () → the record of a class with decorators, which `opon-vm`'s
+    /// `decorators` explains, and so the next five
+    NewDecorations,
+    /// (record, decorator, its `this`)
+    AddDecorator,
+    /// (record, target, key, value, what: see `decorated`) defines an element
+    /// with the decorators added since the last one
+    AddDecorated,
+    /// (record, class, name) → the class to use from now on
     ApplyDecorators,
+    /// (record, `this`, value, number) → the initial value of a field
+    InitDecorated,
+    /// (record, `this`, number of a field, or `-1 - decorated::OF_...`) runs
+    /// what `addInitializer` was given
+    FinishDecorated,
     /// Declares a script's or sloppy eval's variables. Arguments are unused:
     /// the names are in the function's `declarations`.
     DeclareGlobals,

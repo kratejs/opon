@@ -1,0 +1,154 @@
+evaluate class 1
+evaluate class 2
+evaluate field
+evaluate static field
+evaluate method 1
+evaluate method 2
+evaluate static method
+evaluate getter
+evaluate setter
+evaluate accessor
+evaluate static accessor
+evaluate private field
+evaluate private method
+evaluate private getter
+evaluate private setter
+evaluate private accessor
+evaluate static private method
+evaluate static private field
+evaluate static private accessor
+evaluate computed
+key
+evaluate symbol
+evaluate number
+evaluate string
+call static method method d true false function get,has function true
+call static accessor accessor g true false {get,set} get,has,set function true
+call static private method method #l true true function get,has function true
+call static private accessor accessor #n true true {get,set} get,has,set function true
+call method 2 method c false false function get,has function true
+call method 1 method c false false function get,has function true
+call getter getter e false false function get,has function true
+call setter setter e false false function has,set function true
+call accessor accessor f false false {get,set} get,has,set function true
+call private method method #i false true function get,has function true
+call private getter getter #j false true function get,has function true
+call private setter setter #j false true function has,set function true
+call private accessor accessor #k false true {get,set} get,has,set function true
+call symbol method Symbol(sym) false false function get,has function true
+call number method 17 false false function get,has function true
+call static field field b true false undefined get,has,set function true
+call static private field field #m true true undefined get,has,set function true
+call field field a false false undefined get,has,set function true
+call private field field #h false true undefined get,has,set function true
+call computed field o1 false false undefined get,has,set function true
+call string field a b false false undefined get,has,set function true
+call class 2 class A   function - function true
+call class 1 class A   function - function true
+initializer static method function false false
+initializer static private method function false false
+b runs
+initializer static field function false false
+g runs
+initializer static accessor function false false
+initializer static private field function false false
+initializer static private accessor function false false
+static block true
+initializer class 2 function false false
+initializer class 1 function false false
+initializer method 2 object false true
+initializer method 1 object false true
+initializer getter object false true
+initializer setter object false true
+initializer private method object false true
+initializer private getter object false true
+initializer private setter object false true
+initializer symbol object false true
+initializer number object false true
+a runs
+initializer field object false true
+f runs
+initializer accessor object false true
+h runs
+initializer private field object false true
+initializer private accessor object false true
+initializer computed object false true
+initializer string object false true
+plain runs
+constructor
+set j 1
+initializer method 2 object false true
+initializer method 1 object false true
+initializer getter object false true
+initializer setter object false true
+initializer private method object false true
+initializer private getter object false true
+initializer private setter object false true
+initializer symbol object false true
+initializer number object false true
+a runs
+initializer field object false true
+f runs
+initializer accessor object false true
+h runs
+initializer private field object false true
+initializer private accessor object false true
+initializer computed object false true
+initializer string object false true
+plain runs
+constructor
+68,3,5,70,72,9,10,11,15,16,17,18 50,4,52,12,13,14 A 17,constructor,c,e,f,sum a,o1,a b,plain
+init r 3 1 function
+init p 1 5 object
+init p 10 6 object
+init q 2  object
+init #z 4 7 object
+set u 7
+set u 8
+set w 9
+get u
+get u
+get w
+set #v 5
+get #v
+20 16 NaN 4 42 4 9 10 10 12,11,6
+{"writable":true,"enumerable":false,"configurable":true} n,p,q,t get,set,enumerable,configurable
+true true D 1 D
+name E2
+name F1
+true E2 F1
+bound
+too late TypeError
+no function TypeError
+10 b 30 40 5
+true false true false true false
+foreign TypeError
+ze,a,xb,yd c
+returns 1 TypeError
+returns {} TypeError
+accessor returns 1 TypeError
+accessor get 1 TypeError
+class returns {} TypeError
+not a function TypeError
+throws RangeError
+before
+init f 1 1 object
+init f 5 2 object
+after 7
+before
+init f 1 1 object
+init f 5 2 object
+after 7
+QR! 7
+9021000
+40200
+[{"b":"method","a":"field"},{"c":"field","X":"class"}] field true 
+binding ReferenceError
+binding later ReferenceError
+2
+got m
+got named
+first,second,key 1
+async m
+async key
+key

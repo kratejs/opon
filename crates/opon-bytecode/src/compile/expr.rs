@@ -937,7 +937,7 @@ impl Fun<'_, '_> {
     }
 
     /// Evaluates a callee and its `this` into `base` and `base + 1`.
-    fn callee(&mut self, callee: &Expr, base: Reg, none: Option<Label>) {
+    pub(super) fn callee(&mut self, callee: &Expr, base: Reg, none: Option<Label>) {
         let at = callee.span.start;
         match &callee.kind {
             ExprKind::Member {

@@ -141,7 +141,8 @@ They are not allowed in `NODE_OPTIONS`.
   lines in stack traces are those of the original, where Node's are not.
 - A parameter property in a class that calls `super()` inside of another
   statement is assigned too early.
-- Decorators are part of the engine's language. Node reports a syntax error.
+- Decorators work (the standard ones, as in the proposal of TC39, and not
+  TypeScript's older `experimentalDecorators`). Node reports a syntax error.
 - Reports have no native stack, and numbers that only V8 has are 0.
 
 ## Networking

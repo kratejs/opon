@@ -256,6 +256,11 @@ pub fn storage_name(names: &mut Names, index: usize) -> Name {
     names.intern(&format!("*storage{index}*"))
 }
 
+/// The hidden variable that holds what `RuntimeFn::NewDecorations` made.
+pub fn decorations_name(names: &mut Names) -> Name {
+    names.intern("*decorations*")
+}
+
 pub fn analyze(program: &Program, kind: ScopeKind, names: &mut Names) -> ScopeTree {
     let mut a = Analyzer::new(names);
     let root = a.open(kind, program, part::MAIN, program.strict);
@@ -1047,6 +1052,10 @@ impl<'n> Analyzer<'n> {
             self.scope()
                 .declare(name, BindingKind::Const, class.span.end);
         }
+        if is_decorated(class) {
+            let name = decorations_name(self.names);
+            self.scope().declare(name, BindingKind::Var, 0);
+        }
         for (i, member) in class.members.iter().enumerate() {
             use ClassMemberKind::*;
             let (Method { key, .. } | Field { key, .. } | Accessor { key, .. }) = &member.kind
@@ -1096,6 +1105,10 @@ impl<'n> Analyzer<'n> {
         for (i, member) in class.members.iter().enumerate() {
             if member.is_static != is_static {
                 continue;
+            }
+            if !member.decorators.is_empty() {
+                let name = decorations_name(self.names);
+                self.reference(name, 1);
             }
             match &member.kind {
                 ClassMemberKind::Field { key, init } | ClassMemberKind::Accessor { key, init } => {
@@ -1374,8 +1387,17 @@ pub fn has_param_expressions(f: &Function) -> bool {
 }
 
 pub fn has_initializers(class: &Class, is_static: bool) -> bool {
+    // Decorators of methods can add some.
+    let has_any = |m: &ClassMember| {
+        !matches!(m.kind, ClassMemberKind::Method { .. }) || !m.decorators.is_empty()
+    };
     class
         .members
         .iter()
-        .any(|m| m.is_static == is_static && !matches!(m.kind, ClassMemberKind::Method { .. }))
+        .any(|m| m.is_static == is_static && has_any(m))
+}
+
+/// Whether a class or any of its members has decorators.
+pub fn is_decorated(class: &Class) -> bool {
+    !class.decorators.is_empty() || class.members.iter().any(|m| !m.decorators.is_empty())
 }

@@ -12,6 +12,7 @@ mod caller;
 pub mod cell;
 pub mod code;
 pub mod convert;
+mod decorators;
 pub mod elem;
 pub mod embed;
 pub mod error;
