@@ -12,9 +12,11 @@ use opon_vm::code::{Callees, Code};
 use opon_vm::function::js;
 use opon_vm::hosted::Method;
 use opon_vm::interp::frame_flag;
-use opon_vm::native::{self, Builtin, Forwarding};
+use opon_vm::native::{self, Builtin, Forwarding, Found};
 use opon_vm::object::{Internal, Object};
+use opon_vm::shape::attr;
 use opon_vm::simple::Simple;
+use opon_vm::symbol::PropertyKey;
 use std::rc::Rc;
 
 /// A call that is made, for the emitter.
@@ -41,6 +43,84 @@ struct Construction {
     /// The prototype of the new object; none for a derived class, whose
     /// parent makes it.
     proto: Option<Value>,
+    /// When the constructor is a `this.<method>.apply(this, arguments)` wrapper,
+    /// the initializer function to inline directly and the prototype/apply
+    /// lookups to guard beforehand.
+    forward: Option<ForwardInit>,
+}
+
+struct ForwardInit {
+    init: Object,
+    method: Found,
+    apply: Found,
+}
+
+/// Recognizes a zero-parameter constructor whose entire body is
+/// `this.<method>.apply(this, arguments)` followed by returning `undefined`.
+fn forwards_this_method_apply(callee: Internal<Code>) -> Option<(PropertyKey, PropertyKey)> {
+    use opon_bytecode::isa::Op::*;
+    if callee.param_count != 0
+        || callee.kind == FnKind::DerivedConstructor
+        || callee.function_flags & flag::CLASS != 0
+    {
+        return None;
+    }
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    enum Tag {
+        None,
+        This,
+        Args,
+        Method,
+        Apply,
+    }
+    let mut tags = vec![Tag::None; callee.register_count as usize];
+    let mut method_key = None;
+    let mut apply_key = None;
+    let mut called = false;
+    let all = &callee.instructions;
+    let mut pc = 0;
+    while pc < all.len() {
+        let i = all[pc];
+        match i.op() {
+            LoadSpecial => {
+                for k in 0..=i.x() as usize {
+                    if let Some(slot) = tags.get_mut(i.a() + k) {
+                        *slot = Tag::None;
+                    }
+                }
+            }
+            CoerceThis => {}
+            LoadThis => *tags.get_mut(i.a())? = Tag::This,
+            LoadArguments if i.x() != 1 => *tags.get_mut(i.a())? = Tag::Args,
+            Mov => {
+                let t = *tags.get(i.b())?;
+                *tags.get_mut(i.a())? = t;
+            }
+            GetProp if *tags.get(i.b())? == Tag::This && method_key.is_none() => {
+                method_key = Some(callee.ics[i.index()].key);
+                *tags.get_mut(i.a())? = Tag::Method;
+            }
+            GetMethod if *tags.get(i.b())? == Tag::Method && apply_key.is_none() => {
+                apply_key = Some(callee.ics[i.index()].key);
+                *tags.get_mut(i.a())? = Tag::Apply;
+                *tags.get_mut(i.a() + 1)? = Tag::Method;
+            }
+            Call if !called
+                && i.c() == 2
+                && *tags.get(i.b())? == Tag::Apply
+                && *tags.get(i.b() + 1)? == Tag::Method
+                && *tags.get(i.b() + 2)? == Tag::This
+                && *tags.get(i.b() + 3)? == Tag::Args =>
+            {
+                called = true;
+                *tags.get_mut(i.a())? = Tag::None;
+            }
+            RetUndefined if called => return Some((method_key?, apply_key?)),
+            _ => return None,
+        }
+        pc = next_pc(&callee, pc);
+    }
+    None
 }
 
 /// The callee was not even a closure of the code seen. That is a guess of its
@@ -1044,18 +1124,96 @@ impl Builder<'_> {
             return None;
         }
         let callee = js(f).code;
-        let analysis = self.inlinable(callee, true, Some(argc))?;
-        let derived = callee.kind == FnKind::DerivedConstructor;
-        let proto = if derived {
-            None
-        } else {
-            Some(self.constructor_prototype(target)?)
-        };
+        if let Some(analysis) = self.inlinable(callee, true, Some(argc)) {
+            let derived = callee.kind == FnKind::DerivedConstructor;
+            let proto = if derived {
+                None
+            } else {
+                Some(self.constructor_prototype(target)?)
+            };
+            return Some(Construction {
+                target,
+                callee,
+                analysis,
+                proto,
+                forward: None,
+            });
+        }
+        self.can_construct_forward(callee, target, argc)
+    }
+
+    /// When a constructor is `this.<method>.apply(this, arguments)`, checks if
+    /// we can guard `<method>` and `apply` and inline `<method>` directly.
+    fn can_construct_forward(
+        &mut self,
+        callee: Internal<Code>,
+        target: Object,
+        argc: usize,
+    ) -> Option<Construction> {
+        if self.failed(Reason::Epoch) || self.failed(Reason::Shape) {
+            return None;
+        }
+        let (method_key, apply_key) = forwards_this_method_apply(callee)?;
+        let proto_val = self.constructor_prototype(target)?;
+        let proto = proto_val.as_object()?;
+        if !proto.has_flag(flag::IS_PROTOTYPE) {
+            return None;
+        }
+        let mut method = self.rt.find_from(proto.shape(self.rt), method_key)??;
+        if method.attrs & attr::ACCESSOR != 0 {
+            return None;
+        }
+        let holder = method.holder.unwrap_or(proto);
+        method.holder = Some(holder);
+        let init = holder
+            .slot(holder.shape(self.rt), method.slot)
+            .as_object()?;
+        if init.kind() != Kind::Function {
+            return None;
+        }
+        let init_code = js(init).code;
+        // Only inline if `init` returns `undefined` (so `CONSTRUCT` always
+        // returns `this`, even after an exit to baseline).
+        if init_code
+            .instructions
+            .iter()
+            .any(|i| i.op() == opon_bytecode::isa::Op::Ret)
+        {
+            return None;
+        }
+        if init.has_flag(flag::LAZY_FUNCTION)
+            && (apply_key == self.rt.names.length
+                || apply_key == self.rt.names.name
+                || apply_key == self.rt.names.prototype)
+        {
+            return None;
+        }
+        let mut apply = self.rt.find_from(init.shape(self.rt), apply_key)??;
+        if apply.attrs & attr::ACCESSOR != 0 {
+            return None;
+        }
+        let apply_holder = apply.holder.unwrap_or(init);
+        if apply.holder.is_some() && !apply_holder.has_flag(flag::IS_PROTOTYPE) {
+            return None;
+        }
+        apply.holder = Some(apply_holder);
+        let apply_fn = apply_holder
+            .slot(apply_holder.shape(self.rt), apply.slot)
+            .as_object()?;
+        if !matches!(native::forwarding(apply_fn), Some(Forwarding::Apply)) {
+            return None;
+        }
+        let analysis = self.inlinable(init_code, false, Some(argc))?;
         Some(Construction {
             target,
-            callee,
+            callee: init_code,
             analysis,
-            proto,
+            proto: Some(proto_val),
+            forward: Some(ForwardInit {
+                init,
+                method,
+                apply,
+            }),
         })
     }
 
@@ -1067,7 +1225,18 @@ impl Builder<'_> {
             callee,
             analysis,
             proto,
+            forward,
         } = plan;
+        if let Some(ref fwd) = forward {
+            // Check prototype, method, and `apply` before allocating `this`.
+            let proto_val = proto.expect("forwarded constructors have a prototype");
+            self.check_prototype(target, proto_val);
+            self.check_epoch();
+            let init_v = self.read_shared(&fwd.method, true);
+            let init_shape = self.use_shape(fwd.init.shape(self.rt));
+            self.check_shape(init_v, init_shape);
+            self.read_shared(&fwd.apply, true);
+        }
         let (this, flags) = match proto {
             Some(proto) => (self.new_this(target, proto), frame_flag::CONSTRUCT),
             None => {
@@ -1075,12 +1244,19 @@ impl Builder<'_> {
                 (empty, frame_flag::CONSTRUCT | frame_flag::DERIVED)
             }
         };
+        let new_target = if let Some(fwd) = forward {
+            let init_v = self.known(fwd.init.into());
+            self.set_reg(i.b(), init_v);
+            Value::UNDEFINED
+        } else {
+            target.into()
+        };
         self.pass(i);
         self.set_reg(i.b() + 1, this);
         self.fill_arguments(i, callee);
         self.inline_refs(callee);
         let (window, result) = (i.b() as Reg, i.a() as Reg);
-        if let Some(v) = self.inline(callee, analysis, window, flags, target.into(), result)? {
+        if let Some(v) = self.inline(callee, analysis, window, flags, new_target, result)? {
             self.set_reg(i.a(), v);
         }
         Ok(())
