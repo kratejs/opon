@@ -1456,7 +1456,7 @@ impl Runtime {
 
     /// Whether dense elements are still right when one is put at `at`, past
     /// their end.
-    fn stays_dense(&self, object: Object, at: usize) -> bool {
+    pub(crate) fn stays_dense(&self, object: Object, at: usize) -> bool {
         let elements = object.elements();
         // SAFETY: never null.
         let cap = unsafe { (*object.elements_ptr()).cap as usize };

@@ -2021,19 +2021,27 @@ pub fn char_string(rt: &mut Runtime, unit: u64) -> Value {
 pub unsafe fn append(rt: &mut Runtime, array: Value, i: u64, value: Value) -> u64 {
     let Some(o) = array.as_object() else { return 0 };
     let refuses = flag::ELEMENTS_READONLY | flag::NON_EXTENSIBLE | flag::LENGTH_READONLY;
+    let idx = i as i32;
     let len = o.elements().len();
     if o.has_flag(refuses)
         || rt.indexed_prototypes
         || o.is_sparse()
-        || i as u32 as usize != len
-        || len >= crate::object::MAX_ELEMENTS
+        || idx < 0
+        || (idx as usize) >= crate::object::MAX_ELEMENTS
     {
         return 0;
     }
-    rt.push_element(o, value);
+    let idx = idx as u32;
+    if idx as usize == len {
+        rt.push_element(o, value);
+    } else if idx as usize > len && rt.stays_dense(o, idx as usize) {
+        rt.put_element(o, idx, value, crate::shape::attr::ALL);
+    } else {
+        return 0;
+    }
     // `new Array(n)` has a length before it has elements.
-    if o.array_length() as usize <= len {
-        o.set_array_length(len as u32 + 1);
+    if o.array_length() <= idx {
+        o.set_array_length(idx + 1);
     }
     1
 }
