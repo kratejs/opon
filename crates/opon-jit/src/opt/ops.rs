@@ -222,6 +222,7 @@ impl Builder<'_> {
             Bc::NewObject => self.new_object(i),
             Bc::NewObjectLiteral => self.new_literal(i),
             Bc::NewArray => self.new_array(i),
+            Bc::CopyArray => self.copy_array(i),
             Bc::NewClosure => self.new_closure(i),
             Bc::NewScope => self.new_scope(i),
             Bc::CopyScope => self.copy_scope(i),
@@ -810,16 +811,22 @@ impl Builder<'_> {
                 return self.by_step();
             }
         }
+        let inc_dec = matches!(i.op(), Bc::Inc | Bc::Dec);
+        let double_int = inc_dec
+            && x_seen & seen::DOUBLE != 0
+            && !self.failed(Reason::Bounds)
+            && !self.failed(Reason::Overflow);
         // A word that is no int by feedback still may be one: that is where
         // doubles come in.
         let only_ints = ints
+            || double_int
             || x_seen & seen::DOUBLE == 0
                 && !tx.is(Ty::DOUBLE)
                 && !ty.is(Ty::DOUBLE)
                 && !self.failed(NO_INT);
         let overflows = x_seen & seen::OVERFLOW != 0 || self.failed(Reason::Overflow);
         if only_ints && i.op() != Bc::Exp {
-            if let Some(v) = self.int_arithmetic(i, x, y, overflows) {
+            if let Some(v) = self.int_arithmetic(i, x, y, overflows, double_int) {
                 self.set_reg(i.a(), v);
                 return;
             }
@@ -874,7 +881,14 @@ impl Builder<'_> {
 
     /// Int arithmetic with checks where the result may be no int. `None`
     /// means that doubles have to do it.
-    fn int_arithmetic(&mut self, i: Instr, x: V, y: V, overflows: bool) -> Option<V> {
+    fn int_arithmetic(
+        &mut self,
+        i: Instr,
+        x: V,
+        y: V,
+        overflows: bool,
+        double_int: bool,
+    ) -> Option<V> {
         let op = match i.op() {
             Bc::Add | Bc::AddI | Bc::Inc => IntOp::Add,
             Bc::Sub | Bc::SubI | Bc::Dec => IntOp::Sub,
@@ -896,7 +910,18 @@ impl Builder<'_> {
         if overflows && !(known(self, x) && known(self, y)) {
             return None;
         }
-        let x = self.checked(x, Repr::I32, NO_INT);
+        let x = if double_int && !self.value_ty(x).is(Ty::INT) {
+            let state = Some(self.state(Reason::Bounds));
+            self.add_at(
+                Op::CheckInt { zero_sign: false },
+                [x],
+                Repr::I32,
+                Ty::INT,
+                state,
+            )
+        } else {
+            self.checked(x, Repr::I32, NO_INT)
+        };
         let y = self.checked(y, Repr::I32, NO_INT);
         let (rx, ry) = (self.range(x), self.range(y));
         let (lo, hi) = wide_range(op, rx, ry);

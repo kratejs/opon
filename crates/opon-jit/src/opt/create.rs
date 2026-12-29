@@ -136,6 +136,30 @@ impl Builder<'_> {
         self.set_reg(i.a(), v);
     }
 
+    pub fn copy_array(&mut self, i: Instr) {
+        let source = self.code().constants[i.imm() as usize]
+            .as_object()
+            .expect("an array");
+        let elems = source.elements();
+        if elems.is_empty() {
+            let v = self.array_with(&[]);
+            return self.set_reg(i.a(), v);
+        }
+        if inline_array(elems.len()).is_none() || elems.iter().any(|v| v.is_empty()) {
+            return self.by_step();
+        }
+        let values: Vec<(V, V)> = elems
+            .iter()
+            .map(|&v| {
+                let val = self.known(v);
+                let word = self.convert(val, Repr::Word);
+                (val, word)
+            })
+            .collect();
+        let v = self.array_of(values);
+        self.set_reg(i.a(), v);
+    }
+
     /// A new array of a few values, or none.
     pub fn array_with(&mut self, values: &[V]) -> V {
         if !values.is_empty() {
