@@ -58,7 +58,7 @@ const TRIMMED: u16 = 1;
 /// In the flags of dense elements or of slots: they are in the object's own cell.
 const INLINE: u16 = 2;
 /// Arrays made with no more elements than this get them inline.
-const MAX_INLINE_ELEMENTS: usize = 8;
+const MAX_INLINE_ELEMENTS: usize = 16;
 
 /// The same start as `ElementsCell`.
 #[repr(C)]
