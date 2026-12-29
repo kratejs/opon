@@ -1110,7 +1110,15 @@ pub unsafe fn note_index(pc: *const Instr, target: Value, key: Value) {
 #[inline]
 fn index_feedback(old: u8, target: Value, key: Value) -> u8 {
     use opon_bytecode::isa::seen_index::*;
-    let Some(i) = key.as_index() else {
+    let index = key.as_index().or_else(|| {
+        if !key.is_double() {
+            return None;
+        }
+        let n = key.as_double();
+        let i = n as i32;
+        (i >= 0 && i as f64 == n).then_some(i as u32)
+    });
+    let Some(i) = index else {
         let named = target.is_object() && (key.is_string() || key.is_symbol());
         return match old >> TYPED_SHIFT {
             0 | NAMED if named => old | NAMED << TYPED_SHIFT,
