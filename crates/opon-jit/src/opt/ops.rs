@@ -1295,12 +1295,53 @@ impl Builder<'_> {
             let alike = [Ty::NUMBER, Ty::BOOL, Ty::STRING, Ty::OBJECT];
             let v = if alike.iter().any(|&t| tx.is(t) && ty.is(t)) {
                 self.strict_equal(x, y)
-            } else if tx.is(Ty::NULLISH) && !ty.may(Ty::OTHER_OBJECT) {
+            } else if tx.is(Ty::NULLISH) {
+                if ty.may(Ty::OTHER_OBJECT) {
+                    if self.rt.has_html_dda() || self.failed(Reason::Epoch) {
+                        return None;
+                    }
+                    self.check_epoch();
+                }
                 self.is_ty(y, Ty::NULLISH)
-            } else if ty.is(Ty::NULLISH) && !tx.may(Ty::OTHER_OBJECT) {
+            } else if ty.is(Ty::NULLISH) {
+                if tx.may(Ty::OTHER_OBJECT) {
+                    if self.rt.has_html_dda() || self.failed(Reason::Epoch) {
+                        return None;
+                    }
+                    self.check_epoch();
+                }
                 self.is_ty(x, Ty::NULLISH)
             } else {
-                return None;
+                if x_seen == 0 && !self.failed(Reason::Unseen) {
+                    self.exit(Reason::Unseen);
+                    return None;
+                }
+                if x_seen == 0 || x_seen & seen::OTHER != 0 || self.failed(Reason::Type) {
+                    return None;
+                }
+                if x_seen == seen::INT
+                    && !tx.is(Ty::DOUBLE)
+                    && !ty.is(Ty::DOUBLE)
+                    && !self.failed(NO_INT)
+                {
+                    let x = self.checked(x, Repr::I32, NO_INT);
+                    let y = self.checked(y, Repr::I32, NO_INT);
+                    self.compare_ints(Cc::Eq, x, y)
+                } else if x_seen & !(seen::INT | seen::DOUBLE) == 0 {
+                    let x = self.checked(x, Repr::F64, Reason::Type);
+                    let y = self.checked(y, Repr::F64, Reason::Type);
+                    self.add(Op::CmpFloat(FloatCc::Eq), &[x, y], Repr::Bool, Ty::BOOL)
+                } else if x_seen == seen::STRING {
+                    let x = self.check_ty(x, Ty::STRING, Reason::Type);
+                    let y = self.check_ty(y, Ty::STRING, Reason::Type);
+                    self.strict_equal(x, y)
+                } else if x_seen == seen::OBJECT {
+                    let x = self.check_ty(x, Ty::OBJECT, Reason::Type);
+                    let y = self.check_ty(y, Ty::OBJECT, Reason::Type);
+                    self.strict_equal(x, y)
+                } else {
+                    return None;
+                }
             };
             return Some(if op == Bc::Ne { self.not(v) } else { v });
         }

@@ -361,6 +361,8 @@ pub mod seen {
     pub const OTHER: u8 = 8;
     /// Integer operands gave a result that is no int32.
     pub const OVERFLOW: u8 = 16;
+    /// Both operands were objects.
+    pub const OBJECT: u8 = 32;
 }
 
 /// Feedback in `x` of `GetIndex` and `PutIndex`. The high half is 0, or one

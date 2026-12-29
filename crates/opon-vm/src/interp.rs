@@ -1392,8 +1392,19 @@ impl Runtime {
                 ($a:expr, $b:expr) => {{
                     let (a, b): (Value, Value) = ($a, $b);
                     if a.is_int() && b.is_int() {
+                        note!(i.x(), seen::INT);
+                        a == b
+                    } else if a.is_number() && b.is_number() {
+                        note!(i.x(), seen::DOUBLE);
+                        a.as_number() == b.as_number()
+                    } else if a.is_string() && b.is_string() {
+                        note!(i.x(), seen::STRING);
+                        strict_equals(a, b)
+                    } else if a.is_object() && b.is_object() {
+                        note!(i.x(), seen::OBJECT);
                         a == b
                     } else {
+                        note!(i.x(), seen::OTHER);
                         sync!();
                         check!(rt.loose_equals(a, b))
                     }
