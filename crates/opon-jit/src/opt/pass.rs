@@ -64,12 +64,8 @@ fn fuse_concat(f: &mut Func) {
                 Op::CallLeaf(leaf) if leaf.address == concat_addr => {
                     let mut p = Vec::new();
                     for &a in inst0.args.iter() {
-                        if let Some(Op::Const(bits)) = f
-                            .blocks[0]
-                            .insts
-                            .iter()
-                            .find(|c| c.res == a)
-                            .map(|c| &c.op)
+                        if let Some(Op::Const(bits)) =
+                            f.blocks[0].insts.iter().find(|c| c.res == a).map(|c| &c.op)
                             && *bits == Value::EMPTY.0
                         {
                             break;
@@ -130,11 +126,10 @@ fn fuse_concat(f: &mut Func) {
             parts.push(c);
             let empty = *empty_const.get_or_insert_with(|| {
                 // Reuse existing EMPTY constant in b0 if present, else add one.
-                if let Some(inst) = f.blocks[0]
-                    .insts
-                    .iter()
-                    .find(|x| matches!(x.op, Op::Const(bits) if bits == Value::EMPTY.0) && f.values[x.res as usize].repr == Repr::Word)
-                {
+                if let Some(inst) = f.blocks[0].insts.iter().find(|x| {
+                    matches!(x.op, Op::Const(bits) if bits == Value::EMPTY.0)
+                        && f.values[x.res as usize].repr == Repr::Word
+                }) {
                     return inst.res;
                 }
                 let v = f.value(Repr::Word, Ty::INTERNAL);
@@ -188,9 +183,8 @@ fn relax_mul_zero_sign(f: &mut Func) {
         for inst in &block.insts {
             let safe = matches!(
                 inst.op,
-                Op::Int(
-                    IntOp::And | IntOp::Or | IntOp::Xor | IntOp::Shl | IntOp::Sar | IntOp::Shr
-                ) | Op::Cmp(_)
+                Op::Int(IntOp::And | IntOp::Or | IntOp::Xor | IntOp::Shl | IntOp::Sar | IntOp::Shr)
+                    | Op::Cmp(_)
                     | Op::CheckInt { zero_sign: false }
             );
             if !safe {
