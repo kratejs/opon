@@ -575,13 +575,24 @@ impl Ic {
     }
     /// Forgets what mentions something dead.
     fn clean(&mut self, dead: impl Fn(&Ic) -> bool) {
+        let mut removed = 0u8;
         if let Some(others) = self.others {
             // SAFETY: as `others`.
-            unsafe { (*others.as_ptr()).0.retain(|ic| !dead(ic)) };
+            let list = unsafe { &mut (*others.as_ptr()).0 };
+            let before = list.len();
+            list.retain(|ic| !dead(ic));
+            removed = removed.saturating_add((before - list.len()) as u8);
             self.seen = 0;
         }
         if dead(self) {
             self.clear();
+            removed = removed.saturating_add(1);
+        }
+        // GC-cleared entries are not polymorphism; don't let repeated
+        // collections push a monomorphic or low-polymorphic site over `MANY`.
+        if removed > 0 && self.misses < crate::access::MAX_MISSES {
+            // Keep at least 1 so `opt::access::unseen` knows this site has run.
+            self.misses = self.misses.saturating_sub(removed).max(1);
         }
     }
 }

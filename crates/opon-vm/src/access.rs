@@ -15,7 +15,7 @@ use crate::value::Value;
 use opon_bytecode::unit::BindingKind;
 
 /// Refills after which a site is left alone: it sees too many shapes.
-const MAX_MISSES: u8 = 64;
+pub(crate) const MAX_MISSES: u8 = 64;
 
 /// Whether named properties of objects of this kind are only in their slots.
 pub(crate) fn is_cacheable(rt: &Runtime, o: Object, key: PropertyKey) -> bool {
