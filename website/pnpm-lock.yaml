@@ -1,0 +1,199 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@krate/base-docs-theme':
+        specifier: 0.7.0-beta.1
+        version: 0.7.0-beta.1
+      '@krate/components':
+        specifier: 0.7.0-beta.1
+        version: 0.7.0-beta.1(@krate/runtime@0.7.0-beta.1)
+      '@krate/core':
+        specifier: 0.7.0-beta.1
+        version: 0.7.0-beta.1
+      '@krate/runtime':
+        specifier: 0.7.0-beta.1
+        version: 0.7.0-beta.1
+    devDependencies:
+      '@krate/ts-plugin':
+        specifier: 0.7.0-beta.1
+        version: 0.7.0-beta.1
+      '@krate/tsconfig':
+        specifier: 0.7.0-beta.1
+        version: 0.7.0-beta.1
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.8
+      typescript:
+        specifier: ^5.5.0
+        version: 5.9.3
+
+packages:
+
+  '@krate/base-docs-theme@0.7.0-beta.1':
+    resolution: {integrity: sha512-PDBi0wg8Hy46thc94V2IfoWqc5RGefb+4YrKppW0gsfFwORtrdnVRsxEcKiW1GQZskStK1RApcWEPLkSfGUo3Q==}
+
+  '@krate/components@0.7.0-beta.1':
+    resolution: {integrity: sha512-33hfwMDNnp49yobITyOhqpz2CMvm4zwuuFTEUB6aCof01OgfIRLG8EokRPZ1orM5ufg5kxtc7o2jXQYBCNabVw==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@krate/runtime': ^0.7.0-beta.1
+
+  '@krate/core-darwin-arm64@0.7.0-beta.1':
+    resolution: {integrity: sha512-v1VIEFpm8zbyevAi7RK6gAH/YAsvYJtefvbLze+IuKkFMYxr8C4OxrtnU6Pk18pW84vYAhMzXikCoWxwyWssBQ==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@krate/core-darwin-x64@0.7.0-beta.1':
+    resolution: {integrity: sha512-w7B0npjMdxiI8L/HrrFlS9kj2oU0cqpQayLsKbl4jzj+2bOkg9+MvkpgA/mBdsP1HZExJGFdD52CFeUWPC9oLg==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@krate/core-linux-arm64@0.7.0-beta.1':
+    resolution: {integrity: sha512-aM6ykZ0s7sarcjwsjtV92uIbp1kK+4Z2MrQrCryQkenPmE3EX12CZx58YcHqMCP+CAHz/E5TI1Y9K/TdN3bvjQ==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@krate/core-linux-x64-musl@0.7.0-beta.1':
+    resolution: {integrity: sha512-fqBoZ1oqd+gVZ6Eqz4aUWSh6tCeLeNvUMizKX8srJLBK7UxrVymJ1a6i9HlNtUkbW2GlYnY6dvYBRRLMAkMnNQ==}
+    cpu: [x64]
+    os: [linux]
+
+  '@krate/core-linux-x64@0.7.0-beta.1':
+    resolution: {integrity: sha512-Ix8NHPEUTFJ3TxmNCoxVUGpN2R5pDio4OMEQmTv6NfvQT2c+yQxkrYiM8mYCq54g0gesK+JY552H8AHyBECZrg==}
+    cpu: [x64]
+    os: [linux]
+
+  '@krate/core-win32-arm64@0.7.0-beta.1':
+    resolution: {integrity: sha512-QpyQSck0bTJyuvVFTdgax+OVaCMdBsd99Q7i2rDodWxKbNhTj6EoDpmKW+aLHBJd7f+1g6Qlvkz+nhKrEfzBIA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@krate/core-win32-x64@0.7.0-beta.1':
+    resolution: {integrity: sha512-in5ohlc8vrd0JfXvIRGUgPNtQk4V0lA9o0KWho764Sx3srIIlTVIH+apOZVwQtBaf6rAH2w1chYUoZktX8Dmkg==}
+    cpu: [x64]
+    os: [win32]
+
+  '@krate/core@0.7.0-beta.1':
+    resolution: {integrity: sha512-Ftc6glN3IKhD+gGsfWwh0ruyQJL1eFZcH4AX9udx9r9PtGxT2tE4aBDmAYwrklY6F+LV6ua8gyxpf8kML7ubcA==}
+    engines: {node: '>=20'}
+    hasBin: true
+    peerDependencies:
+      '@playwright/test': '>=1.40'
+    peerDependenciesMeta:
+      '@playwright/test':
+        optional: true
+
+  '@krate/plugin@0.7.0-beta.1':
+    resolution: {integrity: sha512-hvOoNvnlDbNr+hhU+4daT1wbCIYIdcIqtGIm1kCUI48H5xsuyH/MmIw7csGcnN5ZVpqYhoQ9EpEOYEmyOCjmsA==}
+    engines: {node: '>=20'}
+
+  '@krate/primitives@0.7.0-beta.1':
+    resolution: {integrity: sha512-bi3Xszz5qTZdrO+Ts7MOD1/kO0dLfei/pS76593iQswCyHXVB48BJLzwHBkzQUaJNUDuA1kBnWuxS1Bw7DDv6g==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@krate/runtime': ^0.7.0-beta.1
+
+  '@krate/runtime@0.7.0-beta.1':
+    resolution: {integrity: sha512-awygPC3MoKXOWLBXvLcpvgWyyhJKYpoiSHDqCqNGmWTJmaJ6kmmLmNcbyQoFsK04ZVRJ2XRo7PgUOwxChN0vZw==}
+    engines: {node: '>=20'}
+
+  '@krate/search@0.7.0-beta.1':
+    resolution: {integrity: sha512-hYgZZwEtJMTOITdbdqneVtnbYrdgPQPHWj4fF4OrtQD83I4Ym5YBOCvYUnYmtGIqs1+nMmMqcyDuTvv8dOMt2A==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@krate/runtime': ^0.7.0-beta.1
+
+  '@krate/ts-plugin@0.7.0-beta.1':
+    resolution: {integrity: sha512-64U8jo1+13ZYNw1C5w1HF0lS7E+guhKsgeGCajef8QtUd+s8d1lPuqATtqQOANDJqtMINwmPQ5GDcVtGZKOiPg==}
+
+  '@krate/tsconfig@0.7.0-beta.1':
+    resolution: {integrity: sha512-ZGDoWNWl2pYmX4kZeTZy2sFD9YvL5khJCu9C21B5au5QZK3GqdzjYrP1fNWKXOg8U/jMwaCsKr+/dB78xtlc6Q==}
+
+  '@types/node@22.20.8':
+    resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
+
+  typescript@5.9.3:
+    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
+  undici-types@6.21.0:
+    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+
+snapshots:
+
+  '@krate/base-docs-theme@0.7.0-beta.1':
+    dependencies:
+      '@krate/plugin': 0.7.0-beta.1
+      '@krate/runtime': 0.7.0-beta.1
+      '@krate/search': 0.7.0-beta.1(@krate/runtime@0.7.0-beta.1)
+
+  '@krate/components@0.7.0-beta.1(@krate/runtime@0.7.0-beta.1)':
+    dependencies:
+      '@krate/primitives': 0.7.0-beta.1(@krate/runtime@0.7.0-beta.1)
+      '@krate/runtime': 0.7.0-beta.1
+      '@krate/search': 0.7.0-beta.1(@krate/runtime@0.7.0-beta.1)
+
+  '@krate/core-darwin-arm64@0.7.0-beta.1':
+    optional: true
+
+  '@krate/core-darwin-x64@0.7.0-beta.1':
+    optional: true
+
+  '@krate/core-linux-arm64@0.7.0-beta.1':
+    optional: true
+
+  '@krate/core-linux-x64-musl@0.7.0-beta.1':
+    optional: true
+
+  '@krate/core-linux-x64@0.7.0-beta.1':
+    optional: true
+
+  '@krate/core-win32-arm64@0.7.0-beta.1':
+    optional: true
+
+  '@krate/core-win32-x64@0.7.0-beta.1':
+    optional: true
+
+  '@krate/core@0.7.0-beta.1':
+    dependencies:
+      '@krate/plugin': 0.7.0-beta.1
+    optionalDependencies:
+      '@krate/core-darwin-arm64': 0.7.0-beta.1
+      '@krate/core-darwin-x64': 0.7.0-beta.1
+      '@krate/core-linux-arm64': 0.7.0-beta.1
+      '@krate/core-linux-x64': 0.7.0-beta.1
+      '@krate/core-linux-x64-musl': 0.7.0-beta.1
+      '@krate/core-win32-arm64': 0.7.0-beta.1
+      '@krate/core-win32-x64': 0.7.0-beta.1
+
+  '@krate/plugin@0.7.0-beta.1': {}
+
+  '@krate/primitives@0.7.0-beta.1(@krate/runtime@0.7.0-beta.1)':
+    dependencies:
+      '@krate/runtime': 0.7.0-beta.1
+
+  '@krate/runtime@0.7.0-beta.1': {}
+
+  '@krate/search@0.7.0-beta.1(@krate/runtime@0.7.0-beta.1)':
+    dependencies:
+      '@krate/runtime': 0.7.0-beta.1
+
+  '@krate/ts-plugin@0.7.0-beta.1': {}
+
+  '@krate/tsconfig@0.7.0-beta.1': {}
+
+  '@types/node@22.20.8':
+    dependencies:
+      undici-types: 6.21.0
+
+  typescript@5.9.3: {}
+
+  undici-types@6.21.0: {}

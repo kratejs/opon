@@ -1,0 +1,10 @@
+{
+  "extends": "@krate/tsconfig",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src", ".krate/types"]
+}
